@@ -145,7 +145,28 @@ main{display:grid;grid-template-columns:minmax(330px,400px) 1fr;gap:18px;padding
 .nights b{font-family:var(--mono);font-size:15px}
 /* Timeline heatmap */
 .hm-wrap{overflow-x:auto}
-table.hm{border-collapse:separate;border-spacing:2px;font-family:var(--mono);font-size:11px;min-width:760px;width:100%}
+table.hm{border-collapse:separate;border-spacing:2px;font-family:var(--mono);font-size:11px;min-width:100%}
+table.hm th[scope=row]{position:sticky;inset-inline-start:0;background:var(--panel);z-index:2}
+table.hm tr.nlrow th.nl{scroll-snap-align:start;text-align:start;font-family:var(--sans);font-size:11px;color:var(--dim);padding:2px 0 5px;border-bottom:2px solid var(--line2);cursor:pointer;white-space:nowrap}
+table.hm tr.nlrow th.nl span{position:sticky;inset-inline-start:var(--rhw,0px);padding-inline-start:4px;letter-spacing:.04em}
+table.hm tr.nlrow th.nl.on{color:var(--text);border-bottom-color:var(--accent)}
+table.hm tr.nlrow th.nl b{font-family:var(--mono);font-weight:600}
+table.hm td.nsep{min-width:8px;width:8px;padding:0;background:transparent;border-inline-start:1px dashed rgba(140,170,210,.35);border-radius:0}
+.hm-wrap{scroll-padding-inline-start:var(--rhw,0px);overscroll-behavior-x:contain}
+.hm-pg{display:none}
+@media (min-width:761px){
+  .hm-wrap{scroll-snap-type:x mandatory}
+  #night-panel .hm-wrap{cursor:grab}
+  #night-panel .hm-wrap.drag,#night-panel .hm-wrap.anim{scroll-snap-type:none;cursor:grabbing;user-select:none}
+}
+@media (max-width:760px){
+  .hm-wrap{scroll-snap-type:x proximity}
+  .hm-wrap.anim{scroll-snap-type:none}
+  .hm-pg{display:flex;gap:6px;margin:0 0 8px}
+  .hm-pg button{flex:1;min-width:0;font:inherit;font-size:11.5px;color:var(--muted);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 4px;cursor:pointer;white-space:nowrap}
+  .hm-pg button b{font-family:var(--mono);margin-inline-start:4px}
+  .hm-pg button[aria-current="true"]{border-color:var(--accent);color:var(--text);box-shadow:inset 0 0 0 1px var(--accent)}
+}
 table.hm th{color:var(--dim);font-weight:400;text-align:center;padding:2px}
 table.hm th[scope=row]{text-align:start;color:var(--muted);font-family:var(--sans);white-space:nowrap;padding-inline-end:8px}
 table.hm td{text-align:center;padding:5px 0;border-radius:3px;color:#e9eef4;min-width:30px}
@@ -278,7 +299,6 @@ dialog#loc-dlg::backdrop{background:rgba(4,6,10,.7);backdrop-filter:blur(2px)}
 
 /* tabella oraria: indicatori di scorrimento orizzontale */
 .hm-box{position:relative}
-#night-panel .hm-wrap{cursor:pointer}
 .hm-box::before,.hm-box::after{content:"";position:absolute;top:0;bottom:0;width:38px;pointer-events:none;opacity:0;transition:opacity .25s;z-index:2}
 .hm-box::before{inset-inline-start:0;background:linear-gradient(90deg,var(--panel),rgba(16,21,28,0))}
 .hm-box::after{inset-inline-end:0;background:linear-gradient(270deg,var(--panel),rgba(16,21,28,0))}
@@ -518,18 +538,10 @@ dialog#loc-dlg::backdrop{background:rgba(4,6,10,.7);backdrop-filter:blur(2px)}
   </aside>
 
   <div class="content">
-    <section aria-labelledby="h-news" id="news" tabindex="-1" class="panel">
-      <h2 id="h-news">Notizie <span class="meta" id="news-meta"></span></h2>
-      <div class="rows"><div class="nrow" id="row-local" style="--c:#5fd4c8"><div class="row-h"><span class="tag" style="background:#5fd4c8"></span><h3 id="rh-local">Notizie locali</h3><div class="nav"><span class="pos" aria-live="polite"></span><button type="button" class="arrow prev" aria-label="Notizia precedente, locali" disabled><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><button type="button" class="arrow next" aria-label="Notizia successiva, locali"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m5 2 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div></div><div class="track" role="region" aria-labelledby="rh-local" tabindex="0"><div class="state">Caricamento notizie…</div></div></div><div class="nrow" id="row-italia" style="--c:#7aa7ff"><div class="row-h"><span class="tag" style="background:#7aa7ff"></span><h3 id="rh-italia">Italia</h3><div class="nav"><span class="pos" aria-live="polite"></span><button type="button" class="arrow prev" aria-label="Notizia precedente Italia" disabled><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><button type="button" class="arrow next" aria-label="Notizia successiva Italia"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m5 2 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div></div><div class="track" role="region" aria-labelledby="rh-italia" tabindex="0"><div class="state">Caricamento notizie…</div></div></div><div class="nrow" id="row-mondo" style="--c:#c79bff"><div class="row-h"><span class="tag" style="background:#c79bff"></span><h3 id="rh-mondo">Mondo</h3><div class="nav"><span class="pos" aria-live="polite"></span><button type="button" class="arrow prev" aria-label="Notizia precedente Mondo" disabled><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><button type="button" class="arrow next" aria-label="Notizia successiva Mondo"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m5 2 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div></div><div class="track" role="region" aria-labelledby="rh-mondo" tabindex="0"><div class="state">Caricamento notizie…</div></div></div></div>
-    </section>
-    <section aria-labelledby="h-tech" class="panel">
-      <h2 id="h-tech">Spazio, tecnologia e fotografia</h2>
-      <div class="rows"><div class="nrow" id="row-spazio" style="--c:#9b8cff"><div class="row-h"><span class="tag" style="background:#9b8cff"></span><h3 id="rh-spazio">Spazio</h3><div class="nav"><span class="pos" aria-live="polite"></span><button type="button" class="arrow prev" aria-label="Notizia precedente Spazio" disabled><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><button type="button" class="arrow next" aria-label="Notizia successiva Spazio"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m5 2 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div></div><div class="track" role="region" aria-labelledby="rh-spazio" tabindex="0"><div class="state">Caricamento notizie…</div></div></div><div class="nrow" id="row-tech" style="--c:#e0a458"><div class="row-h"><span class="tag" style="background:#e0a458"></span><h3 id="rh-tech">Tecnologia</h3><div class="nav"><span class="pos" aria-live="polite"></span><button type="button" class="arrow prev" aria-label="Notizia precedente Tecnologia" disabled><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><button type="button" class="arrow next" aria-label="Notizia successiva Tecnologia"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m5 2 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div></div><div class="track" role="region" aria-labelledby="rh-tech" tabindex="0"><div class="state">Caricamento notizie…</div></div></div><div class="nrow" id="row-foto" style="--c:#d97ab8"><div class="row-h"><span class="tag" style="background:#d97ab8"></span><h3 id="rh-foto">Fotografia</h3><div class="nav"><span class="pos" aria-live="polite"></span><button type="button" class="arrow prev" aria-label="Notizia precedente Fotografia" disabled><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><button type="button" class="arrow next" aria-label="Notizia successiva Fotografia"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m5 2 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div></div><div class="track" role="region" aria-labelledby="rh-foto" tabindex="0"><div class="state">Caricamento notizie…</div></div></div></div>
-    </section>
-
     <section class="panel" aria-labelledby="h-night" id="night-panel">
       <h2 id="h-night">Notte ora per ora <span class="meta" id="night-meta"></span></h2>
-      <div class="hm-box" id="hm-box"><div class="hm-wrap" id="hm-wrap" role="region" aria-label="Tabella oraria della notte, scorrevole in orizzontale" tabindex="0"><table class="hm" id="hm"><caption class="sr">Condizioni orarie per la notte</caption></table></div></div>
+      <div class="hm-pg" id="hm-pg" role="group" aria-label="Scegli la notte"></div>
+      <div class="hm-box" id="hm-box"><div class="hm-wrap" id="hm-wrap" role="region" aria-label="Tabella oraria delle prossime tre notti, scorrevole in orizzontale" tabindex="0"><table class="hm" id="hm"><caption class="sr">Condizioni orarie per la notte</caption></table></div></div>
       <div class="legend">
         <span><i style="background:#0b1320"></i>buio astronomico</span>
         <span><i style="background:#1d2c46"></i>crepuscolo</span>
@@ -538,6 +550,15 @@ dialog#loc-dlg::backdrop{background:rgba(4,6,10,.7);backdrop-filter:blur(2px)}
         <span><i style="background:#7a6a1e"></i>medio</span>
         <span><i style="background:#7c2b2b"></i>sfavorevole</span>
       </div>
+    </section>
+
+    <section aria-labelledby="h-news" id="news" tabindex="-1" class="panel">
+      <h2 id="h-news">Notizie <span class="meta" id="news-meta"></span></h2>
+      <div class="rows"><div class="nrow" id="row-local" style="--c:#5fd4c8"><div class="row-h"><span class="tag" style="background:#5fd4c8"></span><h3 id="rh-local">Notizie locali</h3><div class="nav"><span class="pos" aria-live="polite"></span><button type="button" class="arrow prev" aria-label="Notizia precedente, locali" disabled><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><button type="button" class="arrow next" aria-label="Notizia successiva, locali"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m5 2 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div></div><div class="track" role="region" aria-labelledby="rh-local" tabindex="0"><div class="state">Caricamento notizie…</div></div></div><div class="nrow" id="row-italia" style="--c:#7aa7ff"><div class="row-h"><span class="tag" style="background:#7aa7ff"></span><h3 id="rh-italia">Italia</h3><div class="nav"><span class="pos" aria-live="polite"></span><button type="button" class="arrow prev" aria-label="Notizia precedente Italia" disabled><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><button type="button" class="arrow next" aria-label="Notizia successiva Italia"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m5 2 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div></div><div class="track" role="region" aria-labelledby="rh-italia" tabindex="0"><div class="state">Caricamento notizie…</div></div></div><div class="nrow" id="row-mondo" style="--c:#c79bff"><div class="row-h"><span class="tag" style="background:#c79bff"></span><h3 id="rh-mondo">Mondo</h3><div class="nav"><span class="pos" aria-live="polite"></span><button type="button" class="arrow prev" aria-label="Notizia precedente Mondo" disabled><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><button type="button" class="arrow next" aria-label="Notizia successiva Mondo"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m5 2 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div></div><div class="track" role="region" aria-labelledby="rh-mondo" tabindex="0"><div class="state">Caricamento notizie…</div></div></div></div>
+    </section>
+    <section aria-labelledby="h-tech" class="panel">
+      <h2 id="h-tech">Spazio, tecnologia e fotografia</h2>
+      <div class="rows"><div class="nrow" id="row-spazio" style="--c:#9b8cff"><div class="row-h"><span class="tag" style="background:#9b8cff"></span><h3 id="rh-spazio">Spazio</h3><div class="nav"><span class="pos" aria-live="polite"></span><button type="button" class="arrow prev" aria-label="Notizia precedente Spazio" disabled><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><button type="button" class="arrow next" aria-label="Notizia successiva Spazio"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m5 2 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div></div><div class="track" role="region" aria-labelledby="rh-spazio" tabindex="0"><div class="state">Caricamento notizie…</div></div></div><div class="nrow" id="row-tech" style="--c:#e0a458"><div class="row-h"><span class="tag" style="background:#e0a458"></span><h3 id="rh-tech">Tecnologia</h3><div class="nav"><span class="pos" aria-live="polite"></span><button type="button" class="arrow prev" aria-label="Notizia precedente Tecnologia" disabled><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><button type="button" class="arrow next" aria-label="Notizia successiva Tecnologia"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m5 2 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div></div><div class="track" role="region" aria-labelledby="rh-tech" tabindex="0"><div class="state">Caricamento notizie…</div></div></div><div class="nrow" id="row-foto" style="--c:#d97ab8"><div class="row-h"><span class="tag" style="background:#d97ab8"></span><h3 id="rh-foto">Fotografia</h3><div class="nav"><span class="pos" aria-live="polite"></span><button type="button" class="arrow prev" aria-label="Notizia precedente Fotografia" disabled><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><button type="button" class="arrow next" aria-label="Notizia successiva Fotografia"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m5 2 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div></div><div class="track" role="region" aria-labelledby="rh-foto" tabindex="0"><div class="state">Caricamento notizie…</div></div></div></div>
     </section>
 
     <section class="panel" aria-labelledby="h-dso" id="dso-panel">
@@ -561,7 +582,7 @@ dialog#loc-dlg::backdrop{background:rgba(4,6,10,.7);backdrop-filter:blur(2px)}
     <p class="dlg-note" id="loc-msg">Di base uso la tua posizione attuale. Puoi cercare un’altra località: meteo, cielo, effemeridi, deep sky e notizie locali si aggiornano di conseguenza.</p>
   </form>
 </dialog>
-<!-- Versione 23/12 · 15:45 -->
+<!-- Versione 23/12 · 16:25 -->
 
 <script src="https://cdn.jsdelivr.net/npm/suncalc@1.9.0/suncalc.js"></script>
 <script>
@@ -1070,52 +1091,99 @@ function renderNight(){
     html+='<button type="button" data-night="'+k+'" aria-pressed="'+on+'"><span>'+(k===0?"Stanotte":fmtD.format(ref))+'</span><b style="color:'+(s2==null?"inherit":scoreCol(s2))+'">'+(s2==null?"–":s2)+'</b><span>'+(s2==null?"":scoreLbl(s2))+'</span></button>';
   }
   $("nights").innerHTML=html;
-  // hourly table from sunset-1h to sunrise+1h
-  var noon=new Date(nw.ref);noon.setHours(12,0,0,0);
-  var st=SunCalc.getTimes(noon,LAT,LON).sunset, en=SunCalc.getTimes(new Date(noon.getTime()+86400000),LAT,LON).sunrise;
-  var h=WX.hourly, idx=[];
-  var t0=new Date(st.getTime()-3600000),t1=new Date(en.getTime()+3600000);
-  for(var i=0;i<h.ts.length;i++){if(h.ts[i]>=t0&&h.ts[i]<=t1)idx.push(i);}
-
-  if(!idx.length){$("hm").innerHTML="<tr><td>Dati orari non disponibili</td></tr>";return;}
+  // tabella oraria delle 3 notti (tramonto-1h → alba+1h), una dopo l'altra
+  var h=WX.hourly,COLS=[],NI=[],selK=0;
+  for(var kn=0;kn<3;kn++){
+    var nref=new Date(base.ref.getTime()+kn*86400000),noon=new Date(nref);noon.setHours(12,0,0,0);
+    var st=SunCalc.getTimes(noon,LAT,LON).sunset,en=SunCalc.getTimes(new Date(noon.getTime()+86400000),LAT,LON).sunrise;
+    var t0=new Date(st.getTime()-3600000),t1=new Date(en.getTime()+3600000),ix=[];
+    for(var i=0;i<h.ts.length;i++){if(h.ts[i]>=t0&&h.ts[i]<=t1)ix.push(i);}
+    if(!ix.length)continue;
+    if(isoDay(nref)===isoDay(nw.ref))selK=NI.length;
+    var a=SunCalc.getTimes(noon,LAT,LON).night,b=SunCalc.getTimes(new Date(noon.getTime()+86400000),LAT,LON).nightEnd;
+    NI.push({st:st,en:en,n:ix.length,sc:nightScore(a,b),ref:nref});
+    if(COLS.length)COLS.push({sep:true});
+    ix.forEach(function(q,z){COLS.push({i:q,n:NI.length-1,z:z,last:z===ix.length-1});});
+  }
+  if(!COLS.length){$("hm").innerHTML="<tr><td>Dati orari non disponibili</td></tr>";return;}
+  var SEPC='<td class="nsep" aria-hidden="true"></td>';
+  function M(fn){return COLS.map(function(c){return c.sep?SEPC:fn(c.i);}).join("");}
+  var idx=COLS.filter(function(c){return !c.sep;}).map(function(c){return c.i;});
   function phaseAt(d){var alt=SunCalc.getPosition(d,LAT,LON).altitude/R;return alt>-0.83?["#3a4f73","giorno"]:alt>-18?["#1d2c46","crep."]:["#0b1320","buio"];}
-  var rows=[],ncol=idx.length+1;
+  var rows=[],ncol=COLS.length+1;
   function grp(t,gap){return '<tr class="grp'+(gap?' gap':'')+'"><th colspan="'+ncol+'" scope="colgroup"><span class="gl"><span>'+t+'</span><span class="hm-ar"><button type="button" class="hm-al" aria-label="Orari precedenti" tabindex="-1">‹</button><button type="button" class="hm-arr" aria-label="Orari successivi" tabindex="-1">›</button></span></span></th></tr>';}
-  var ph=idx.map(function(i){return phaseAt(new Date(h.ts[i].getTime()+1800000));});
+  var PH=COLS.map(function(c){return c.sep?null:phaseAt(new Date(h.ts[c.i].getTime()+1800000));});
+  var fmtNL=new Intl.DateTimeFormat("it-IT",{weekday:"short",day:"numeric"});
+  rows.push('<tr class="nlrow"><th scope="row"><span class="sr">Notte</span></th>'+NI.map(function(o,k){return (k?'<td class="nsep" aria-hidden="true"></td>':'')+'<th scope="colgroup" colspan="'+o.n+'" class="nl" data-n="'+k+'"><span>'+fmtNL.format(o.st)+' → '+fmtNL.format(o.en)+(o.sc!=null?' · <b style="color:'+scoreCol(o.sc)+'">'+o.sc+'</b>':'')+'</span></th>';}).join("")+'</tr>');
   function mix(a,b){var r="#";for(var k=1;k<7;k+=2){var v=Math.round((parseInt(a.substr(k,2),16)+parseInt(b.substr(k,2),16))/2);r+=(v<16?"0":"")+v.toString(16);}return r;}
-  rows.push('<tr class="hrow"><th scope="row"><span class="gl"><span>Cielo e nuvolosità</span><span class="hm-ar"><button type="button" class="hm-al" aria-label="Orari precedenti" tabindex="-1">‹</button><button type="button" class="hm-arr" aria-label="Orari successivi" tabindex="-1">›</button></span></span></th>'+idx.map(function(i,k){var c=ph[k][0],a=mix(k?ph[k-1][0]:c,c),b=mix(c,k<ph.length-1?ph[k+1][0]:c);return '<th scope="col" title="'+ph[k][1]+'" style="background:linear-gradient(90deg,'+a+','+c+' 50%,'+b+')">'+fmtH.format(h.ts[i])+'<span class="sr"> ('+ph[k][1]+')</span></th>';}).join("")+'</tr>');
-  rows.push('<tr><th scope="row">Indice</th>'+idx.map(function(i){var s=hourScore(i);return cell(100-s,0,70,s);}).join("")+'</tr>');
-  rows.push('<tr><th scope="row">Nuvole tot. %</th>'+idx.map(function(i){return cell(h.cloud_cover[i],5,60,h.cloud_cover[i]);}).join("")+'</tr>');
-  rows.push('<tr><th scope="row">Basse %</th>'+idx.map(function(i){return cell(h.cloud_cover_low[i],5,60,h.cloud_cover_low[i]);}).join("")+'</tr>');
-  rows.push('<tr><th scope="row">Medie %</th>'+idx.map(function(i){return cell(h.cloud_cover_mid[i],5,60,h.cloud_cover_mid[i]);}).join("")+'</tr>');
-  rows.push('<tr><th scope="row">Alte %</th>'+idx.map(function(i){return cell(h.cloud_cover_high[i],5,60,h.cloud_cover_high[i]);}).join("")+'</tr>');
+  rows.push('<tr class="hrow"><th scope="row"><span class="gl"><span>Cielo e nuvolosità</span><span class="hm-ar"><button type="button" class="hm-al" aria-label="Orari precedenti" tabindex="-1">‹</button><button type="button" class="hm-arr" aria-label="Orari successivi" tabindex="-1">›</button></span></span></th>'+COLS.map(function(cc,k){if(cc.sep)return SEPC;var c=PH[k][0],pv=cc.z>0?PH[k-1][0]:c,nx=!cc.last?PH[k+1][0]:c,a=mix(pv,c),b=mix(c,nx);return '<th scope="col" title="'+PH[k][1]+'" style="background:linear-gradient(90deg,'+a+','+c+' 50%,'+b+')">'+fmtH.format(h.ts[cc.i])+'<span class="sr"> ('+PH[k][1]+')</span></th>';}).join("")+'</tr>');
+  rows.push('<tr><th scope="row">Indice</th>'+M(function(i){var s=hourScore(i);return cell(100-s,0,70,s);})+'</tr>');
+  rows.push('<tr><th scope="row">Nuvole tot. %</th>'+M(function(i){return cell(h.cloud_cover[i],5,60,h.cloud_cover[i]);})+'</tr>');
+  rows.push('<tr><th scope="row">Basse %</th>'+M(function(i){return cell(h.cloud_cover_low[i],5,60,h.cloud_cover_low[i]);})+'</tr>');
+  rows.push('<tr><th scope="row">Medie %</th>'+M(function(i){return cell(h.cloud_cover_mid[i],5,60,h.cloud_cover_mid[i]);})+'</tr>');
+  rows.push('<tr><th scope="row">Alte %</th>'+M(function(i){return cell(h.cloud_cover_high[i],5,60,h.cloud_cover_high[i]);})+'</tr>');
   rows.push(grp('Seeing e Luna',true));
-  rows.push('<tr><th scope="row">Seeing ″ (arcsec)</th>'+idx.map(function(i){var as=seeAt(h.ts[i]);if(as==null){var r=t7At(h.ts[i]);as=r?ASEC[r.seeing]:null;}return as==null?'<td>'+(SEEW?'–':'…')+'</td>':cell(as,1,2.2,as.toFixed(2));}).join("")+'</tr>');
-  rows.push('<tr><th scope="row">Alt. Luna °</th>'+idx.map(function(i){var a=SunCalc.getMoonPosition(h.ts[i],LAT,LON).altitude/R;return a>0?cell(a,10,45,Math.round(a)):'<td style="background:#141b24">'+Math.round(a)+'</td>';}).join("")+'</tr>');
+  rows.push('<tr><th scope="row">Seeing ″ (arcsec)</th>'+M(function(i){var as=seeAt(h.ts[i]);if(as==null){var r=t7At(h.ts[i]);as=r?ASEC[r.seeing]:null;}return as==null?'<td>'+(SEEW?'–':'…')+'</td>':cell(as,1,2.2,as.toFixed(2));})+'</tr>');
+  rows.push('<tr><th scope="row">Alt. Luna °</th>'+M(function(i){var a=SunCalc.getMoonPosition(h.ts[i],LAT,LON).altitude/R;return a>0?cell(a,10,45,Math.round(a)):'<td style="background:#141b24">'+Math.round(a)+'</td>';})+'</tr>');
   if(TIMER7){
-    rows.push('<tr><th scope="row">Seeing (1–8)</th>'+idx.map(function(i){var r=t7At(h.ts[i]);return r?cell(r.seeing,2,6,r.seeing):'<td>–</td>';}).join("")+'</tr>');
-    rows.push('<tr><th scope="row">Trasparenza (1–8)</th>'+idx.map(function(i){var r=t7At(h.ts[i]);return r?cell(r.transp,2,6,r.transp):'<td>–</td>';}).join("")+'</tr>');
+    rows.push('<tr><th scope="row">Seeing (1–8)</th>'+M(function(i){var r=t7At(h.ts[i]);return r?cell(r.seeing,2,6,r.seeing):'<td>–</td>';})+'</tr>');
+    rows.push('<tr><th scope="row">Trasparenza (1–8)</th>'+M(function(i){var r=t7At(h.ts[i]);return r?cell(r.transp,2,6,r.transp):'<td>–</td>';})+'</tr>');
   }
   rows.push(grp('Atmosfera, vento e condizioni',true));
-  rows.push('<tr><th scope="row">Umidità %</th>'+idx.map(function(i){return cell(h.relative_humidity_2m[i],65,92,h.relative_humidity_2m[i]);}).join("")+'</tr>');
-  rows.push('<tr><th scope="row">Temp / rugiada °C</th>'+idx.map(function(i){var sp=h.temperature_2m[i]-h.dew_point_2m[i];return cell(-sp,-6,-1,Math.round(h.temperature_2m[i])+"/"+Math.round(h.dew_point_2m[i]));}).join("")+'</tr>');
-  rows.push('<tr><th scope="row">Vento km/h</th>'+idx.map(function(i){return cell(h.wind_speed_10m[i],8,25,Math.round(h.wind_speed_10m[i])+'<br><span style="opacity:.7">'+dirTxt(h.wind_direction_10m[i])+'</span>');}).join("")+'</tr>');
-  rows.push('<tr><th scope="row">Raffiche km/h</th>'+idx.map(function(i){return cell(h.wind_gusts_10m[i],15,40,Math.round(h.wind_gusts_10m[i]));}).join("")+'</tr>');
-  if(h.wind_speed_250hPa)rows.push('<tr><th scope="row">Jet stream km/h</th>'+idx.map(function(i){return cell(h.wind_speed_250hPa[i],60,150,Math.round(h.wind_speed_250hPa[i]));}).join("")+'</tr>');
-  rows.push('<tr><th scope="row">Prob. pioggia %</th>'+idx.map(function(i){var v=h.precipitation_probability[i];return cell(v==null?0:v,5,40,v==null?"–":v);}).join("")+'</tr>');
+  rows.push('<tr><th scope="row">Umidità %</th>'+M(function(i){return cell(h.relative_humidity_2m[i],65,92,h.relative_humidity_2m[i]);})+'</tr>');
+  rows.push('<tr><th scope="row">Temp / rugiada °C</th>'+M(function(i){var sp=h.temperature_2m[i]-h.dew_point_2m[i];return cell(-sp,-6,-1,Math.round(h.temperature_2m[i])+"/"+Math.round(h.dew_point_2m[i]));})+'</tr>');
+  rows.push('<tr><th scope="row">Vento km/h</th>'+M(function(i){return cell(h.wind_speed_10m[i],8,25,Math.round(h.wind_speed_10m[i])+'<br><span style="opacity:.7">'+dirTxt(h.wind_direction_10m[i])+'</span>');})+'</tr>');
+  rows.push('<tr><th scope="row">Raffiche km/h</th>'+M(function(i){return cell(h.wind_gusts_10m[i],15,40,Math.round(h.wind_gusts_10m[i]));})+'</tr>');
+  if(h.wind_speed_250hPa)rows.push('<tr><th scope="row">Jet stream km/h</th>'+M(function(i){return cell(h.wind_speed_250hPa[i],60,150,Math.round(h.wind_speed_250hPa[i]));})+'</tr>');
+  rows.push('<tr><th scope="row">Prob. pioggia %</th>'+M(function(i){var v=h.precipitation_probability[i];return cell(v==null?0:v,5,40,v==null?"–":v);})+'</tr>');
   $("hm").innerHTML='<caption class="sr">Condizioni orarie per la notte a '+esc(LOC.name)+'</caption>'+rows.join("");
-  $("night-meta").textContent=fmtD.format(st)+" → "+fmtD.format(en);
-  setTimeout(updHm,30);
+  HMN=NI;var key=isoDay(nw.ref)+"|"+LAT+"|"+LON,w=$("hm-wrap"),keep=w.scrollLeft;
+  renderHmPager();
+  setTimeout(function(){if(key!==HMKEY){HMKEY=key;hmGo(selK,false);}else w.scrollLeft=keep;updHm();},30);
 }
 function mbURL(){
   var la=Math.abs(LAT).toFixed(3)+(LAT>=0?"N":"S"),lo=Math.abs(LON).toFixed(3)+(LON>=0?"E":"W");
   return "https://www.meteoblue.com/it/tempo/outdoorsports/seeing/"+la+lo+(LOC.elev!=null?Math.round(LOC.elev):"")+"_"+encodeURIComponent(TZ);
 }
+var HMN=[],HMKEY="",HMDRAG=0,HMWIDE=window.matchMedia("(min-width:761px)");
+function hmStarts(){
+  var w=$("hm-wrap"),f=document.querySelector("#hm tr.nlrow th[scope=row]");if(!w||!f)return [];
+  /* la prima colonna è sticky: il suo offsetLeft cambia mentre si scorre, quindi uso solo la larghezza */
+  var rhw=f.offsetWidth+2;w.style.setProperty("--rhw",rhw+"px");
+  var max=w.scrollWidth-w.clientWidth;
+  return Array.prototype.map.call(document.querySelectorAll("#hm th.nl"),function(t){return clamp(t.offsetLeft-rhw-1,0,Math.max(0,max));});
+}
+function hmActive(){
+  var w=$("hm-wrap"),S=hmStarts();if(!S.length)return 0;
+  if(w.scrollLeft>=w.scrollWidth-w.clientWidth-4)return S.length-1;
+  var a=0;S.forEach(function(v,k){if(v<=w.scrollLeft+w.clientWidth*0.3)a=k;});return a;
+}
+var HMANI=0;
+function hmGo(k,smooth){
+  var w=$("hm-wrap"),S=hmStarts();if(!S.length)return;k=clamp(k,0,S.length-1);
+  var rm=window.matchMedia("(prefers-reduced-motion:reduce)").matches,to=S[k],from=w.scrollLeft,t0=0,y0=window.pageYOffset;
+  cancelAnimationFrame(HMANI);w.classList.add("anim");
+  function done(){w.scrollLeft=to;w.classList.remove("anim");updHm();
+    /* la pagina non deve mai spostarsi in verticale per un cambio notte */
+    if(Math.abs(window.pageYOffset-y0)>2)window.scrollTo(0,y0);}
+  if(!smooth||rm||Math.abs(to-from)<2){done();return;}
+  function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/380),e=1-Math.pow(1-p,3);w.scrollLeft=from+(to-from)*e;if(p<1)HMANI=requestAnimationFrame(step);else done();}
+  HMANI=requestAnimationFrame(step);
+}
+function renderHmPager(){
+  var f=new Intl.DateTimeFormat("it-IT",{weekday:"short",day:"numeric"});
+  $("hm-pg").innerHTML=HMN.map(function(o,k){return '<button type="button" data-pn="'+k+'" aria-current="false">'+f.format(o.st)+(o.sc!=null?' <b style="color:'+scoreCol(o.sc)+'">'+o.sc+'</b>':'')+'</button>';}).join("");
+}
 function updHm(){
-  var w=$("hm-wrap"),b=$("hm-box"),hn=$("hm-hint");if(!w)return;
+  var w=$("hm-wrap"),b=$("hm-box");if(!w)return;
   var max=w.scrollWidth-w.clientWidth, more=max>4;
   b.classList.toggle("l",more&&w.scrollLeft>4);
   b.classList.toggle("r",more&&w.scrollLeft<max-4);
+  if(!HMN.length)return;
+  var a=hmActive(),o=HMN[a];
+  if(o)$("night-meta").textContent=fmtD.format(o.st)+" → "+fmtD.format(o.en);
+  Array.prototype.forEach.call(document.querySelectorAll("#hm th.nl"),function(t){t.classList.toggle("on",+t.getAttribute("data-n")===a);});
+  Array.prototype.forEach.call(document.querySelectorAll("#hm-pg button"),function(x){x.setAttribute("aria-current",String(+x.getAttribute("data-pn")===a));});
 }
 var KPD=null;
 function normRows(j){
@@ -1679,8 +1747,21 @@ function initTiles(){
     makeTile(p,h,h.id);
   });
   $("hm-wrap").addEventListener("scroll",updHm,{passive:true});
-  $("night-panel").addEventListener("click",function(e){if(!e.target.closest(".hm-wrap")||e.target.closest("button,a"))return;var sel=window.getSelection&&String(window.getSelection());if(sel)return;window.open(mbURL(),"_blank","noopener");});
-  $("hm").addEventListener("click",function(e){var b=e.target.closest(".hm-al,.hm-arr");if(!b)return;var w=$("hm-wrap");w.scrollBy({left:(b.classList.contains("hm-al")?-1:1)*w.clientWidth*0.7,behavior:"smooth"});});window.addEventListener("resize",updHm);
+  $("night-panel").addEventListener("click",function(e){if(!e.target.closest(".hm-wrap")||e.target.closest("button,a")||Date.now()-HMDRAG<400)return;var sel=window.getSelection&&String(window.getSelection());if(sel)return;window.open(mbURL(),"_blank","noopener");});
+  $("hm").addEventListener("click",function(e){var b=e.target.closest(".hm-al,.hm-arr");if(!b)return;var w=$("hm-wrap"),back=b.classList.contains("hm-al");
+    if(!HMWIDE.matches){w.scrollBy({left:(back?-1:1)*w.clientWidth*0.7,behavior:"smooth"});return;}
+    var S=hmStarts(),a=hmActive();if(back)hmGo(w.scrollLeft>S[a]+4?a:a-1,true);else if(a+1<S.length)hmGo(a+1,true);else w.scrollTo({left:w.scrollWidth,behavior:"smooth"});});
+  /* PC: clic sull'intestazione della notte per saltarci, trascinamento col mouse per scorrere tra le notti */
+  $("hm-wrap").addEventListener("click",function(e){var t=e.target.closest("th.nl");if(t){e.stopPropagation();hmGo(+t.getAttribute("data-n"),true);}},true);
+  $("hm-pg").addEventListener("click",function(e){var b=e.target.closest("button[data-pn]");if(b){e.preventDefault();hmGo(+b.getAttribute("data-pn"),true);}});
+  $("hm-pg").addEventListener("pointerdown",function(e){if(e.target.closest("button"))e.preventDefault();});
+  (function(){var w=$("hm-wrap"),dn=false,x0=0,s0=0,mv=false;
+    w.addEventListener("pointerdown",function(e){if(e.pointerType!=="mouse"||e.button!==0||!HMWIDE.matches||e.target.closest("button"))return;dn=true;mv=false;x0=e.clientX;s0=w.scrollLeft;});
+    window.addEventListener("pointermove",function(e){if(!dn)return;var dx=e.clientX-x0;if(!mv&&Math.abs(dx)>5){mv=true;w.classList.add("drag");}if(mv){w.scrollLeft=s0-dx;e.preventDefault();}});
+    window.addEventListener("pointerup",function(e){if(!dn)return;dn=false;if(!mv)return;HMDRAG=Date.now();w.classList.remove("drag");
+      var S=hmStarts(),dx=e.clientX-x0,a=0,bd=1e9;S.forEach(function(v,k){var d=Math.abs(v-w.scrollLeft);if(d<bd){bd=d;a=k;}});
+      if(Math.abs(dx)>60){var cur=hmActive();a=dx<0?Math.max(a,cur):Math.min(a,cur);}hmGo(a,true);});
+  })();window.addEventListener("resize",updHm);
   applyMQ();
   if(MQ.addEventListener){MQ.addEventListener("change",applyMQ);RM.addEventListener("change",applyMQ);}else{MQ.addListener(applyMQ);RM.addListener(applyMQ);}
   window.addEventListener("scroll",schedTiles,{passive:true});
@@ -1690,7 +1771,7 @@ function initTiles(){
 }
 function placeNight(){
   var n=$("night-panel"),sk=$("sky-panel"),ct=document.querySelector(".content");
-  var ds=$("dso-panel");if(n.nextElementSibling!==ds)ds.parentNode.insertBefore(n,ds);
+  if(ct.firstElementChild!==n)ct.insertBefore(n,ct.firstElementChild);
   TILES.forEach(function(t){t.g=MQ.matches?"main":t.p.closest(".side,.content");});
   TILES.sort(function(a,b){return a.p.compareDocumentPosition(b.p)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1;});
   updHm();
