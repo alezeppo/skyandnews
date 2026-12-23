@@ -561,7 +561,7 @@ dialog#loc-dlg::backdrop{background:rgba(4,6,10,.7);backdrop-filter:blur(2px)}
     <p class="dlg-note" id="loc-msg">Di base uso la tua posizione attuale. Puoi cercare un’altra località: meteo, cielo, effemeridi, deep sky e notizie locali si aggiornano di conseguenza.</p>
   </form>
 </dialog>
-<!-- Versione 23/12 · 15:35 -->
+<!-- Versione 23/12 · 15:45 -->
 
 <script src="https://cdn.jsdelivr.net/npm/suncalc@1.9.0/suncalc.js"></script>
 <script>
@@ -1224,9 +1224,9 @@ function loadXray(){
 function loadFlares(){
   getJSONp(SW+"json/solar_probabilities.json").then(function(j){
     var L=(Array.isArray(j)?j:[]).filter(function(r){return r&&r.date;}).sort(function(a,b){return a.date<b.date?1:-1;})[0];if(!L)throw 0;
-    var iss=new Date(L.date.slice(0,10)+"T12:00:00"),t0=new Date();t0.setHours(12,0,0,0),wd=new Intl.DateTimeFormat("it-IT",{weekday:"long"}),out="";
+    var iss=new Date(L.date.slice(0,10)+"T12:00:00"),t0=new Date(),wd=new Intl.DateTimeFormat("it-IT",{weekday:"long"}),out="";t0.setHours(12,0,0,0);
     for(var k=1;k<=3;k++){
-      var d=new Date(iss.getTime()+k*86400000),dd=Math.round((d-t0)/86400000);
+      var d=new Date(iss.getTime()+k*86400000),dd=Math.round((d-t0)/86400000);if(dd<0)continue;
       var name=dd===0?"Oggi":dd===1?"Domani":dd===-1?"Ieri":wd.format(d);
       out+='<div><i>'+name+'</i>'+[["C","#d8c35a"],["M","#f0a35a"],["X","#ef6f6c"]].map(function(c){var v=+L[c[0].toLowerCase()+"_class_"+k+"_day"];if(isNaN(v))v=0;
         return '<p><b style="color:'+c[1]+'">'+c[0]+'</b><s><u style="width:'+clamp(v,0,100)+'%;background:'+c[1]+'"></u></s><em>'+v+'%</em></p>';}).join("")+'</div>';
