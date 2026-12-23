@@ -42,6 +42,12 @@ main{display:grid;grid-template-columns:minmax(330px,400px) 1fr;gap:18px;padding
 .side{display:flex;flex-direction:column;gap:14px;min-width:0}
 .content{display:flex;flex-direction:column;gap:18px;min-width:0}
 .panel{background:linear-gradient(180deg,var(--panel),#0e131a);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.dsh{display:none}
+/* PC: in entrambe le colonne i tile si impilano come su telefono */
+@media (min-width:1101px) and (prefers-reduced-motion:no-preference){
+  .side>section.panel,.content>section.panel{position:sticky;top:var(--dt,70px);transform-origin:50% 0}
+  .side>section.panel .dsh,.content>section.panel .dsh{display:block;position:absolute;inset:0;border-radius:inherit;background:var(--bg);opacity:0;pointer-events:none;z-index:4}
+}
 .panel h2{margin:0 0 10px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
 .panel h2 .meta{margin-inline-start:auto;font-family:var(--mono);letter-spacing:0;text-transform:none;color:var(--dim);font-weight:400}
 .kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
@@ -186,6 +192,8 @@ a.dso:hover{border-color:var(--accent);background:#17202b}
 a.dso .go{font-family:var(--mono);font-size:10.5px;color:var(--accent);margin-top:6px;letter-spacing:.04em}
 /* DSO */
 .filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.dso-head{position:sticky;top:var(--hh,0px);z-index:6;margin:-14px -16px 0;padding:14px 16px 2px;background:var(--panel);border-radius:10px 10px 0 0;border-bottom:1px solid var(--line)}
+.dso-head+*{margin-top:12px}
 .dso-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
 .dso{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:10px 12px}
 .dso .n{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
@@ -339,8 +347,8 @@ dialog#loc-dlg::backdrop{background:rgba(4,6,10,.7);backdrop-filter:blur(2px)}
   .side,.content{gap:10px}
   .side,.content{display:contents} /* tutte le tile nello stesso contenitore: scorrono e si coprono in sequenza */
   .panel{padding:4px 12px 12px;border-radius:14px;position:sticky;top:var(--st,8px);transform-origin:50% 0;will-change:transform;box-shadow:none}
-  .panel>h2{margin:0 0 8px;min-height:44px;flex-wrap:wrap;row-gap:2px;position:relative}
-  .panel>h2::after{content:"";position:absolute;inset-inline-start:0;bottom:4px;height:1px;width:100%;background:linear-gradient(90deg,var(--accent),transparent);opacity:.55;transform-origin:0 50%;transform:scaleX(var(--ln,1))}
+  .panel>h2,.panel>.dso-head>h2{margin:0 0 8px;min-height:44px;flex-wrap:wrap;row-gap:2px;position:relative}
+  .panel>h2::after,.panel>.dso-head>h2::after{content:"";position:absolute;inset-inline-start:0;bottom:4px;height:1px;width:100%;background:linear-gradient(90deg,var(--accent),transparent);opacity:.55;transform-origin:0 50%;transform:scaleX(var(--ln,1))}
   .panel h2 .meta{order:3;flex-basis:100%;margin-inline-start:0;font-size:10.5px;padding-bottom:8px}
   .panel h2 .sunlink{margin-inline-start:auto}
   .pinner{overflow:hidden}
@@ -348,6 +356,7 @@ dialog#loc-dlg::backdrop{background:rgba(4,6,10,.7);backdrop-filter:blur(2px)}
   main{padding-bottom:22vh}
   .panel.split,.panel.split .rows{display:contents}
   .panel.split>h2{display:none}
+  .dso-head{margin:-4px -12px 0;padding:4px 12px 2px;border-radius:14px 14px 0 0}
   .nrow{position:sticky;top:var(--st,8px);background:linear-gradient(180deg,var(--panel),#0e131a);border:1px solid var(--line);border-radius:14px;padding:6px 12px 12px;transform-origin:50% 0;box-shadow:none}
   .nrow .row-h{min-height:40px;margin-bottom:8px;position:relative}
   .nrow .row-h::after{content:"";position:absolute;inset-inline-start:0;bottom:0;height:1px;width:100%;background:linear-gradient(90deg,var(--c,var(--accent)),transparent);opacity:.55;transform-origin:0 50%;transform:scaleX(var(--ln,1))}
@@ -505,9 +514,10 @@ dialog#loc-dlg::backdrop{background:rgba(4,6,10,.7);backdrop-filter:blur(2px)}
     </section>
 
     <section class="panel" aria-labelledby="h-dso">
-      <h2 id="h-dso">Deep sky stanotte <span class="meta" id="dso-meta"></span></h2>
+      <div class="dso-head">
+      <h2 id="h-dso">Deep sky <span class="meta" id="dso-meta"></span></h2>
       <div class="filters" role="group" aria-label="Filtra per tipo" id="dso-filters"></div>
-      <div class="sub" id="dso-sub1">Sopra 20° per almeno il 50% della notte, crepuscoli inclusi</div>
+      </div>
       <div class="dso-grid" id="dso-all"></div>
     </section>
   </div>
@@ -526,7 +536,7 @@ dialog#loc-dlg::backdrop{background:rgba(4,6,10,.7);backdrop-filter:blur(2px)}
   </form>
 </dialog>
 <footer>
-  <span style="opacity:.6">Versione 23/12 · 11:25</span> ·
+  <span style="opacity:.6">Versione 23/12 · 12:05</span> ·
   Fonti: notizie da VareseNews, ANSA, Il Post, TGCom24, Wired Italia, HDblog, Tom's Hardware, AI News, MEDIA INAF, Sky &amp; Telescope, Universe Today, PetaPixel, DPReview (feed RSS) · attività solare da <a href="https://www.spaceweatherlive.com/en/solar-activity.html" target="_blank" rel="noopener">SpaceWeatherLive</a> · meteo <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · seeing/trasparenza <a href="https://www.7timer.info/" target="_blank" rel="noopener">7Timer</a> · Kp <a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener">NOAA SWPC</a> · effemeridi calcolate localmente (SunCalc). Clicca sul titolo in alto per cambiare località. Aggiornamento automatico di notizie, attività solare e meteo ogni ora (pulsante "Aggiorna ora" per farlo subito).
 </footer>
 
@@ -1343,8 +1353,7 @@ function renderDSO(){
   var f=function(r){return dsoFilter==="all"||r.o[4]===dsoFilter;};
   var all=DSO_RES.filter(function(r){return r.frac>=0.5&&f(r);}).sort(function(a,b){return a.transit-b.transit;});
   $("dso-all").innerHTML=all.length?all.map(dsoCard).join(""):'<div class="state">Nessun oggetto di questo tipo resta sopra 20° per almeno metà della notte.</div>';
-  $("dso-sub1").textContent="Sopra 20° per almeno il 50% della notte, crepuscoli inclusi ("+T(nw.ss)+" → "+T(nw.sr)+") · banda chiara = buio astronomico · "+all.length+" oggetti";
-  $("dso-meta").textContent=(SEL?fmtD.format(nw.ref)+" · ":"")+T(nw.start)+" → "+T(nw.end)+" · "+total.toFixed(1)+" h di buio · Luna "+Math.round(DSO_RES.moonIll*100)+"%";
+  $("dso-meta").textContent=fmtD.format(nw.ref)+" · "+all.length+" oggetti · "+T(nw.start)+" → "+T(nw.end)+" · "+total.toFixed(1)+" h di buio · Luna "+Math.round(DSO_RES.moonIll*100)+"%";
 }
 function buildFilters(){
   var opts=[["all","Tutti"],["G","Galassie"],["E","Emissione"],["R","Riflessione"],["P","Planetarie"],["S","Resti SN"],["O","Ammassi aperti"],["C","Globulari"],["D","Oscure"]];
@@ -1480,6 +1489,31 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden&&Dat
 
 /* ---------- tiles collassabili su smartphone ---------- */
 var MQ=window.matchMedia("(max-width:760px)");
+/* effetto di scorrimento su PC */
+var DSK=window.matchMedia("(min-width:1101px) and (prefers-reduced-motion:no-preference)"),dskRAF=0;
+function dskGroups(){return [".side>section.panel",".content>section.panel"].map(function(q){return Array.prototype.slice.call(document.querySelectorAll(q));});}
+function dskFrame(){
+  dskRAF=0;var G=dskGroups();
+  var hdr=document.querySelector("header.top");document.documentElement.style.setProperty("--hh",(hdr&&getComputedStyle(hdr).position==="sticky"?hdr.getBoundingClientRect().height:0)+"px");
+  if(!DSK.matches){G.forEach(function(secs){secs.forEach(function(p){p.style.removeProperty("--dt");p.style.transform="";p.style.boxShadow="";var d=p.querySelector(":scope>.dsh");if(d)d.style.opacity="0";});});return;}
+  var vh=window.innerHeight,hd=document.querySelector("header.top"),hh=hd?hd.getBoundingClientRect().height:60;
+  G.forEach(function(secs){
+    var rs=secs.map(function(p){return {top:p.getBoundingClientRect().top,h:p.offsetHeight};});
+    secs.forEach(function(p,i){
+      var r=rs[i],nx=rs[i+1],c=0;
+      p.style.setProperty("--dt",Math.min(hh+14,vh-r.h-14)+"px");
+      if(nx)c=clamp01((r.top+r.h-nx.top)/Math.max(160,Math.min(r.h,vh*0.6)));
+      p.style.transform=c>0?"scale("+(1-0.04*c).toFixed(4)+")":"";
+      var d=p.querySelector(":scope>.dsh");if(!d){d=document.createElement("div");d.className="dsh";d.setAttribute("aria-hidden","true");p.appendChild(d);}
+      d.style.opacity=(0.88*c).toFixed(3);
+      var pv=rs[i-1];p.style.boxShadow=pv&&pv.top+pv.h>r.top+2?"0 -16px 30px -10px rgba(0,0,0,.8)":"";
+    });
+  });
+}
+function dskSched(){if(!dskRAF)dskRAF=requestAnimationFrame(dskFrame);}
+window.addEventListener("scroll",dskSched,{passive:true});window.addEventListener("resize",dskSched);
+if(DSK.addEventListener)DSK.addEventListener("change",dskSched);else DSK.addListener(dskSched);
+setInterval(dskSched,2000);
 function txt(id){var e=$(id);return e?e.textContent.trim():"";}
 function firstNews(k){var c=document.querySelector("#row-"+k+" .card h4");return c?c.textContent:"";}
 var PEEK={
@@ -1543,7 +1577,7 @@ function clearTiles(){TILES.forEach(function(t){t.p.style.transform="";t.p.style
 function setTile(){}
 function makeTile(p,hd,id){
   var inner=document.createElement("div");inner.className="pinner";
-  Array.prototype.slice.call(p.children).forEach(function(c){if(c!==hd)inner.appendChild(c);});
+  Array.prototype.slice.call(p.children).forEach(function(c){if(c!==hd&&!c.contains(hd))inner.appendChild(c);});
   var pk=document.createElement("div");pk.className="peek";pk.setAttribute("aria-hidden","true");
   p.appendChild(pk);p.appendChild(inner);
   var sh=document.createElement("div");sh.className="shade";sh.setAttribute("aria-hidden","true");p.appendChild(sh);
