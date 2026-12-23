@@ -73,8 +73,8 @@ main{display:grid;grid-template-columns:minmax(330px,400px) 1fr;gap:18px;padding
 #wx-today .wtop{display:flex;align-items:center;gap:8px;min-width:0}
 #wx-today .wi{flex:none;display:grid;place-items:center}
 #wx-today .wi svg{width:64px;height:64px;filter:drop-shadow(0 4px 5px rgba(0,0,0,.55))}
-#wx-today .t{flex:none;font-size:50px;line-height:1;text-align:start;font-weight:300}
-#wx-today .tch{position:relative;flex:1;min-width:0;height:80px;touch-action:pan-y;cursor:crosshair;margin-inline-start:4px;margin-bottom:12px}
+#wx-today .t{flex:none;font-size:50px;line-height:1;text-align:end;font-weight:300;white-space:nowrap;font-variant-numeric:tabular-nums}
+#wx-today .tch{position:relative;flex:1;min-width:0;height:80px;touch-action:pan-y;cursor:crosshair;margin-inline-start:4px;margin-top:16px;margin-bottom:12px}
 #wx-today .tch svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #wx-today .tch .lb{position:absolute;transform:translateX(-50%);font-family:var(--mono);font-size:11px;line-height:1;white-space:nowrap}
 #wx-today .tch .lb.mx{color:#ef9b6c}#wx-today .tch .lb.mn{color:#7aa7ff}
@@ -82,7 +82,7 @@ main{display:grid;grid-template-columns:minmax(330px,400px) 1fr;gap:18px;padding
 #wx-today .tch .hr.now{color:var(--accent);font-size:9px}
 #wx-today .tch .scr{position:absolute;top:2px;bottom:12px;width:0;border-inline-start:1px dashed #dfe5ee;pointer-events:none;z-index:3}
 #wx-today .tch .scr i{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -4px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff}
-#wx-today .tch .stt{position:absolute;top:-14px;transform:translateX(-50%);font-family:var(--mono);font-size:10.5px;color:var(--text);background:rgba(9,14,26,.92);border:1px solid var(--line2);border-radius:5px;padding:1px 6px;white-space:nowrap;pointer-events:none;z-index:4}
+#wx-today .tch .stt{position:absolute;top:-18px;transform:translateX(-50%);font-family:var(--mono);font-size:10.5px;color:var(--text);background:rgba(9,14,26,.92);border:1px solid var(--line2);border-radius:5px;padding:1px 6px;white-space:nowrap;pointer-events:none;z-index:4}
 #wx-today.scrub .tch .lb{opacity:.25}
 #wx-today .d{font-size:13.5px;margin:0}
 #wx-today .wmm,.wx-day .mm{display:flex;flex-wrap:wrap;gap:3px 10px;font-family:var(--mono);font-size:11px;color:var(--muted)}
@@ -348,7 +348,7 @@ dialog#loc-dlg::backdrop{background:rgba(4,6,10,.7);backdrop-filter:blur(2px)}
 @media (max-width:760px){
   html,body{font-size:14.5px}
   header.top{position:static;gap:8px 12px;padding:10px 12px}
-  .brand small{display:none}
+  .brand small{display:block;font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap}
   .brand h1{font-size:19px;letter-spacing:.07em}
   .brand h1 .locbtn svg{width:13px;height:13px}
   .clock{font-size:12px;gap:10px}
@@ -371,7 +371,7 @@ dialog#loc-dlg::backdrop{background:rgba(4,6,10,.7);backdrop-filter:blur(2px)}
   .panel.split>h2{display:none}
   .dso-head{margin:-4px -12px 0;padding:4px 12px 2px;border-radius:14px 14px 0 0;top:0}
   /* ultima tile: scorre normalmente così l'intestazione con i filtri resta agganciata in alto */
-  #dso-panel{position:relative;top:auto;will-change:auto;transform:none!important}
+  #dso-panel{position:relative;top:auto;will-change:auto;transform:none!important;min-height:100vh;min-height:100dvh;box-sizing:border-box}
   .nrow{position:sticky;top:var(--st,8px);background:linear-gradient(180deg,var(--panel),#0e131a);border:1px solid var(--line);border-radius:14px;padding:6px 12px 12px;transform-origin:50% 0;box-shadow:none}
   .nrow .row-h{min-height:40px;margin-bottom:8px;position:relative}
   .nrow .row-h::after{content:"";position:absolute;inset-inline-start:0;bottom:0;height:1px;width:100%;background:linear-gradient(90deg,var(--c,var(--accent)),transparent);opacity:.55;transform-origin:0 50%;transform:scaleX(var(--ln,1))}
@@ -392,7 +392,7 @@ dialog#loc-dlg::backdrop{background:rgba(4,6,10,.7);backdrop-filter:blur(2px)}
   #wx-today{margin-bottom:6px;padding:4px 8px;gap:2px}
   #wx-today .wi svg{width:52px;height:52px}
   #wx-today .t{font-size:42px}
-  #wx-today .tch{height:66px;margin-bottom:12px}
+  #wx-today .tch{height:66px;margin-top:22px;margin-bottom:12px}
   #wx-today .d{font-size:13px}
   #wx-today .wmm{font-size:10.5px;gap:2px 8px}
   .dso-grid{grid-template-columns:1fr}
@@ -409,12 +409,11 @@ dialog#loc-dlg::backdrop{background:rgba(4,6,10,.7);backdrop-filter:blur(2px)}
 <header class="top">
   <div class="brand">
     <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.5" fill="none" stroke="#5fd4c8" stroke-width="1.2"/><circle cx="13" cy="13" r="4" fill="#5fd4c8"/><ellipse cx="13" cy="13" rx="11.5" ry="4" fill="none" stroke="#7aa7ff" stroke-width=".8" transform="rotate(-25 13 13)"/></svg>
-    <div><h1><button type="button" class="locbtn" id="btn-loc" aria-haspopup="dialog" title="Cambia località"><span id="loc-name">Posizione…</span> Sky &amp; News <svg width="10" height="10" viewBox="0 0 14 14" aria-hidden="true"><path d="m3 5 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></h1><small id="loc-coords">45.82°N · 8.83°E · 380 m</small></div>
+    <div><h1><button type="button" class="locbtn" id="btn-loc" aria-haspopup="dialog" title="Cambia località"><span id="loc-name">Posizione…</span> Sky &amp; News <svg width="10" height="10" viewBox="0 0 14 14" aria-hidden="true"><path d="m3 5 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></h1><small id="loc-coords">–</small></div>
   </div>
   <div class="clock" aria-live="off">
-    <div>Ora locale <b id="clk-local">--:--:--</b></div>
+    <div>Data e ora locale <b id="clk-local">--/--/---- --:--:--</b></div>
     <div class="c-utc">UTC <b id="clk-utc">--:--</b></div>
-    <div>LST <b id="clk-lst">--:--</b></div>
   </div>
   <div class="spacer"></div>
   <span class="live"><span class="dot" aria-hidden="true"></span><span id="live-txt">in aggiornamento</span></span>
@@ -549,7 +548,7 @@ dialog#loc-dlg::backdrop{background:rgba(4,6,10,.7);backdrop-filter:blur(2px)}
     <p class="dlg-note" id="loc-msg">Di base uso la tua posizione attuale. Puoi cercare un’altra località: meteo, cielo, effemeridi, deep sky e notizie locali si aggiornano di conseguenza.</p>
   </form>
 </dialog>
-<!-- Versione 23/12 · 14:20 -->
+<!-- Versione 23/12 · 14:50 -->
 
 <script src="https://cdn.jsdelivr.net/npm/suncalc@1.9.0/suncalc.js"></script>
 <script>
@@ -586,12 +585,12 @@ function viaProxies(u,ms,direct){
 /* ---------- clocks ---------- */
 function jd(d){return d.getTime()/86400000+2440587.5;}
 function lstDeg(d){var g=280.46061837+360.98564736629*(jd(d)-2451545);return ((g+LON)%360+360)%360;}
+var fmtDt=null,fmtDtZ="";
 function tickClock(){
   var n=new Date();
-  $("clk-local").textContent=fmtTs.format(n);
+  if(!fmtDt||fmtDtZ!==TZ){fmtDtZ=TZ;try{fmtDt=new Intl.DateTimeFormat("it-IT",{timeZone:TZ,day:"2-digit",month:"2-digit",year:"numeric"});}catch(e){fmtDt=new Intl.DateTimeFormat("it-IT",{day:"2-digit",month:"2-digit",year:"numeric"});}}
+  $("clk-local").textContent=fmtDt.format(n)+" "+fmtTs.format(n);
   $("clk-utc").textContent=n.toISOString().substr(11,5);
-  var l=lstDeg(n)/15,h=Math.floor(l),m=Math.floor((l-h)*60);
-  $("clk-lst").textContent=(h<10?"0":"")+h+":"+(m<10?"0":"")+m;
 }
 
 /* ---------- astro core ---------- */
@@ -882,6 +881,8 @@ function mmHTML(pp,ps,ws,wd,gs,cl,sfx){
 }
 function dayStart(k){var p=WX.daily.time[k].split("-"),off=WX.utc_offset_seconds*1000;return new Date(Date.UTC(+p[0],p[1]-1,+p[2],0)-off);}
 function dayCloud(k){var a=+dayStart(k),b=a+86400000,h=WX.hourly,cs=0,n=0;for(var i=0;i<h.ts.length;i++){if(h.ts[i]>=a&&h.ts[i]<b&&h.cloud_cover[i]!=null){cs+=h.cloud_cover[i];n++;}}return n?cs/n:null;}
+var TW=0;
+function fixTW(){var el=$("wx-temp");if(!el)return;var n=Math.max(TW,el.textContent.length,3);el.style.width=(n+0.15)+"ch";}
 function tempChart(a0){
   var h=WX.hourly,a=a0?new Date(a0):new Date();if(!a0)a.setHours(0,0,0,0);var e=a.getTime()+86400000,P=[];
   for(var i=0;i<h.ts.length;i++){var t=+h.ts[i];if(t>=+a&&t<=e&&h.temperature_2m[i]!=null)P.push([(t-a)/86400000,h.temperature_2m[i]]);}
@@ -889,7 +890,7 @@ function tempChart(a0){
   var lo=1e9,hi=-1e9,il=0,ih=0;P.forEach(function(q,k){if(q[1]<lo){lo=q[1];il=k;}if(q[1]>hi){hi=q[1];ih=k;}});
   var rg=Math.max(hi-lo,2),W=100,H=80,T=15,B=15;
   var y=function(v){return T+(1-(v-lo)/rg)*(H-T-B);};
-  CH={a:+a,y:y,H:H};
+  CH={a:+a,y:y,H:H};TW=Math.max((Math.round(lo)+"°").length,(Math.round(hi)+"°").length);
   var pts=P.map(function(q){return (q[0]*W).toFixed(2)+","+y(q[1]).toFixed(2);});
   var nd=new Date(),nx=clamp((nd.getHours()*60+nd.getMinutes())/1440,0,1)*W;
   var svg='<svg viewBox="0 0 100 '+H+'" preserveAspectRatio="none"><defs><linearGradient id="tg" x1="0" y1="'+T+'" x2="0" y2="'+(H-B)+'" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ef9b6c"/><stop offset="1" stop-color="#7aa7ff"/></linearGradient></defs>'+
@@ -907,17 +908,17 @@ function renderWeather(){
   var c=WX.current,dd=WX.daily,k0=dd&&dd.time?dd.time.indexOf(isoDay(new Date())):-1;if(k0<0)k0=0;
   var ks=SEL&&dd&&dd.time?dd.time.indexOf(isoDay(SEL)):-1;
   if(ks>=0&&ks!==k0){
-    $("wx-temp").textContent=Math.round(dd.temperature_2m_max[ks])+"°";
+    $("wx-temp").textContent=Math.round(dd.temperature_2m_max[ks])+"°";fixTW();
     $("wx-icon").innerHTML=wx3D(dd.weather_code[ks],false);
-    $("wx-chart").innerHTML=tempChart(dayStart(ks));
+    $("wx-chart").innerHTML=tempChart(dayStart(ks));fixTW();
     $("wx-desc").textContent=(ks===k0+1?"Domani":fmtD.format(SEL))+" · "+(WMO[dd.weather_code[ks]]||"–")+" · min "+Math.round(dd.temperature_2m_min[ks])+"°";
     $("wx-mm").innerHTML=mmHTML(dd.precipitation_probability_max[ks],dd.precipitation_sum?dd.precipitation_sum[ks]:0,dd.wind_speed_10m_max[ks],dd.wind_direction_10m_dominant?dd.wind_direction_10m_dominant[ks]:null,dd.wind_gusts_10m_max[ks],dayCloud(ks)," max");
     $("wx-upd").textContent="selezionato: "+fmtD.format(SEL);
     renderDays();return;
   }
-  $("wx-temp").textContent=Math.round(c.temperature_2m)+"°";
+  $("wx-temp").textContent=Math.round(c.temperature_2m)+"°";fixTW();
   $("wx-icon").innerHTML=wx3D(c.weather_code,c.is_day===0);
-  $("wx-chart").innerHTML=tempChart();
+  $("wx-chart").innerHTML=tempChart();fixTW();
   $("wx-desc").textContent=(WMO[c.weather_code]||"–")+" · percepita "+Math.round(c.apparent_temperature)+"°";
   $("wx-mm").innerHTML=mmHTML(dd.precipitation_probability_max?dd.precipitation_probability_max[k0]:null,dd.precipitation_sum?dd.precipitation_sum[k0]:0,c.wind_speed_10m,c.wind_direction_10m,c.wind_gusts_10m,c.cloud_cover," ora");
   $("wx-upd").textContent=SEL?"selezionato: "+fmtD.format(SEL):"oggi · agg. "+T(new Date());
