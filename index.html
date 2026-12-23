@@ -229,6 +229,14 @@ a.dso .go{font-family:var(--mono);font-size:10.5px;color:var(--accent);margin-to
 .xr-chart .xv{position:absolute;transform:translate(-50%,-150%);font-family:var(--mono);font-size:10px;background:rgba(9,14,26,.8);padding:0 4px;border-radius:3px;white-space:nowrap}
 .xr-chart .xv.cur{inset-inline-end:8px;transform:translateY(-150%);font-size:11px;font-weight:600}
 .xr-chart .xl{position:absolute;inset-inline-end:5px;transform:translateY(-50%);font-family:var(--mono);font-size:9px;font-weight:600}
+.xr-chart .xnow{position:absolute;top:0;bottom:0;width:0;border-inline-start:1.5px solid var(--accent);box-shadow:0 0 8px var(--accent);opacity:.8}
+.sch,.xr-chart,.kp-chart,.mcal{touch-action:pan-y;cursor:crosshair}
+.gscr{position:absolute;top:0;bottom:0;width:0;border-inline-start:1px dashed #dfe5ee;pointer-events:none;z-index:5}
+.gscr i{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -4px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff}
+.gstt{position:absolute;top:3px;transform:translateX(-50%);font-family:var(--mono);font-size:10.5px;line-height:1.35;color:var(--text);background:rgba(9,14,26,.95);border:1px solid var(--line2);border-radius:5px;padding:1px 6px;white-space:nowrap;pointer-events:none;z-index:6}
+.kp-chart .gstt{top:-17px}
+.mcal .gstt{top:-6px}
+.gs-on .nowt,.gs-on .xv,.gs-on .nw span{opacity:.12}
 .xr-ax{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;color:var(--dim);margin:2px 2px 0}
 .fl-fc{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .fl-fc div{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:5px 7px;min-width:0}
@@ -331,9 +339,7 @@ dialog#loc-dlg::backdrop{background:rgba(4,6,10,.7);backdrop-filter:blur(2px)}
 .kp-fc{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:11px;color:var(--muted)}
 .kp-link{display:block;color:inherit;text-decoration:none}
 .kp-fc{margin-top:8px}
-.kp-fc button{font:inherit;color:inherit;cursor:pointer;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:5px 6px;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}
-.kp-fc button:hover{border-color:var(--line2)}
-.kp-fc button[aria-pressed="true"]{border-color:var(--selc,var(--accent));box-shadow:inset 0 0 0 1px var(--selc,var(--accent))}
+.kp-fc>div{font:inherit;color:inherit;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:5px 6px;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}
 .kp-fc b{font-family:var(--mono);font-size:14px;font-weight:500}
 .kp-fc i{font-style:normal;font-size:9.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
 .kp-fc span{font-size:9px;color:var(--dim);min-height:11px}
@@ -498,8 +504,8 @@ dialog#loc-dlg::backdrop{background:rgba(4,6,10,.7);backdrop-filter:blur(2px)}
         <div class="kp-head"><span class="kp-t">Indice Kp</span><b id="wx-kp">–</b><span class="kp-s" id="kp-state"></span></div>
         <div class="kp-chart" id="kp-chart"><div class="state">Caricamento…</div></div>
         <div class="kp-lg"><span><i style="background:#4fd18b"></i>0–3 quieto</span><span><i style="background:#d8c35a"></i>4 attivo</span><span><i style="background:#f0a35a"></i>5 G1</span><span><i style="background:#ef6f6c"></i>6+ tempesta</span><span><i style="background:#8fa0b8;opacity:.45"></i>previsto</span></div>
+        <div class="kp-fc" id="kp-fc"></div>
         </a>
-        <div class="kp-fc" id="kp-fc" role="group" aria-label="Scegli il giorno"></div>
       </div>
           </section>
   </aside>
@@ -548,7 +554,7 @@ dialog#loc-dlg::backdrop{background:rgba(4,6,10,.7);backdrop-filter:blur(2px)}
     <p class="dlg-note" id="loc-msg">Di base uso la tua posizione attuale. Puoi cercare un’altra località: meteo, cielo, effemeridi, deep sky e notizie locali si aggiornano di conseguenza.</p>
   </form>
 </dialog>
-<!-- Versione 23/12 · 15:00 -->
+<!-- Versione 23/12 · 15:30 -->
 
 <script src="https://cdn.jsdelivr.net/npm/suncalc@1.9.0/suncalc.js"></script>
 <script>
@@ -678,6 +684,7 @@ function sunHTML(s,tm,nw,noon,len){
   var a0=new Date(noon);a0.setHours(12,0,0,0);var A=+a0,SPAN=86400000,N=144,P=[],i;
   for(i=0;i<=N;i++)P.push(SunCalc.getPosition(new Date(A+i*SPAN/N),LAT,LON).altitude*180/Math.PI);
   var mx=Math.max.apply(null,P),mn=Math.min.apply(null,P),top=Math.max(mx,8)+7,bot=Math.min(mn,-24)-4,W=240,H=100;
+  SUNG={A:A,top:top,bot:bot};
   var y=function(v){return (top-v)/(top-bot)*H;},x=function(k){return k/N*W;},xt=function(d){return d&&!isNaN(d)?(d-A)/SPAN*W:null;};
   var bands="",st=0,c0=sunCls(P[0]);
   for(i=1;i<=N;i++){var c=i<N?sunCls(P[i]):-1;if(c!==c0){bands+='<rect x="'+x(st).toFixed(2)+'" y="0" width="'+(x(i)-x(st)+0.3).toFixed(2)+'" height="'+H+'" fill="'+SUNC[c0][0]+'"/>';st=i;c0=c;}}
@@ -717,6 +724,7 @@ function moonAltHTML(noon,nw){
   var a0=new Date(noon);a0.setHours(12,0,0,0);var A=+a0,SPAN=86400000,N=144,P=[],i,R=180/Math.PI;
   for(i=0;i<=N;i++)P.push(SunCalc.getMoonPosition(new Date(A+i*SPAN/N),LAT,LON).altitude*R);
   var mx=Math.max.apply(null,P),im=P.indexOf(mx),top=Math.max(mx,25)+6,bot=-22,W=240,H=100;
+  MOONG={A:A,top:top,bot:bot};
   var y=function(v){return (top-Math.max(v,bot))/(top-bot)*H;},x=function(k){return k/N*W;},xt=function(d){return (d-A)/SPAN*W;};
   var pts=P.map(function(v,k){return x(k).toFixed(2)+","+y(v).toFixed(2);}).join(" ");
   var h0=y(0),h20=y(20),ill=SunCalc.getMoonIllumination(new Date(A+im*SPAN/N)).fraction;
@@ -748,10 +756,10 @@ function moonCal(ref){
     var lo=(i===0||F[i-1].f>o.f)&&(i===29||F[i+1].f>=o.f),hi=(i===0||F[i-1].f<o.f)&&(i===29||F[i+1].f<=o.f);
     if(lo&&o.f<0.08)mk='<em class="nm"></em>';else if(hi&&o.f>0.92)mk='<em class="fm"></em>';
     if(o.f<0.25){dark++;if(first==null)first=o.t;}
-    bars+='<i'+(i===0?' class="sel"':'')+' style="height:'+Math.max(4,o.f*100).toFixed(0)+'%;background:'+c+'" title="'+fmtS.format(o.t)+' · '+Math.round(o.f*100)+'%">'+mk+'</i>';
+    bars+='<i'+(i===0?' class="sel"':'')+' style="height:'+Math.max(4,o.f*100).toFixed(0)+'%;background:'+c+'">'+mk+'</i>';
   });
   [0,7,14,21,29].forEach(function(i){ax+='<span style="'+(i===0?'left:0;transform:none':i===29?'right:0;left:auto;transform:none':'left:'+((i+0.5)/30*100).toFixed(1)+'%')+'">'+(i===0?(SEL?fmtS.format(F[0].t):"oggi"):fmtS.format(F[i].t))+'</span>';});
-  $("moon-cal").innerHTML=bars;$("moon-cax").innerHTML=ax;
+  MCALG=F;$("moon-cal").innerHTML=bars;$("moon-cax").innerHTML=ax;
   $("moon-dark").textContent=dark+" notti < 25%"+(first&&+first!==+F[0].t?" · dal "+fmtS.format(first):"");
 }
 function atURL(){
@@ -1134,8 +1142,9 @@ function renderKp(){
   if(!rows.length)return;
   var A=Math.min(+rows[0].t,a),Z=Math.max(+rows[rows.length-1].t+S,now+3600000),W=Z-A;
   var px=function(t){return ((t-A)/W*100).toFixed(2)+"%";};
+  KPG={A:A,W:W,S:S,rows:rows};
   var h=[3,5,7].map(function(v){return '<div class="gl'+(v===5?" g5":"")+'" style="bottom:'+(v/9*100).toFixed(1)+'%"><span>'+v+'</span></div>';}).join("");
-  rows.forEach(function(r){var w=Math.max(S/W*100-0.5,0.4);h+='<div class="bar'+(r.obs==="predicted"?" pr":"")+'" title="'+fmtDT.format(r.t).replace(",","")+' · Kp '+r.kp.toFixed(2)+'" style="left:'+px(+r.t)+';width:'+w.toFixed(2)+'%;height:'+Math.max(r.kp/9*100,2).toFixed(1)+'%;background:'+kpCol(r.kp)+'"></div>';});
+  rows.forEach(function(r){var w=Math.max(S/W*100-0.5,0.4);h+='<div class="bar'+(r.obs==="predicted"?" pr":"")+'" style="left:'+px(+r.t)+';width:'+w.toFixed(2)+'%;height:'+Math.max(r.kp/9*100,2).toFixed(1)+'%;background:'+kpCol(r.kp)+'"></div>';});
   var d=new Date(A);d.setHours(24,0,0,0);var wd=new Intl.DateTimeFormat("it-IT",{weekday:"short",day:"numeric"});
   for(;+d<Z;d=new Date(+d+86400000)){if(+d-A<W*0.04)continue;h+='<div class="ds" style="left:'+px(+d)+'"><span>'+wd.format(d)+'</span></div>';}
   h+='<div class="nw" style="left:'+px(now)+'"><span>ora</span></div>';
@@ -1145,8 +1154,7 @@ function renderKp(){
     var b0=+t0+k*86400000,b1=b0+86400000,m=null;
     KPD.forEach(function(r){if(+r.t>=b0&&+r.t<b1&&(m==null||r.kp>m))m=r.kp;});
     var name=lb||new Intl.DateTimeFormat("it-IT",{weekday:"long"}).format(new Date(b0+43200000));
-    var on=k===0?!SEL:!!SEL&&isoDay(SEL)===isoDay(new Date(b0+43200000));
-    out+='<button type="button" data-kd="'+k+'" aria-pressed="'+on+'"><i>'+name+'</i><b style="color:'+(m==null?"inherit":kpCol(m))+'">'+(m==null?"–":m.toFixed(1))+'</b><span>'+(m==null?"":m>=5?"G"+Math.min(5,Math.floor(m)-4):"max")+'</span></button>';
+    out+='<div><i>'+name+'</i><b style="color:'+(m==null?"inherit":kpCol(m))+'">'+(m==null?"–":m.toFixed(1))+'</b><span>'+(m==null?"":m>=5?"G"+Math.min(5,Math.floor(m)-4):"max")+'</span></div>';
   });
   $("kp-fc").innerHTML=out;
 }
@@ -1196,7 +1204,8 @@ function loadXray(){
     var html='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="xgf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8c766" stop-opacity=".35"/><stop offset="1" stop-color="#e8c766" stop-opacity="0"/></linearGradient></defs>'+g+
       '<polygon points="'+x(R[0].t).toFixed(2)+','+H+' '+pts+' '+x(cur.t).toFixed(2)+','+H+'" fill="url(#xgf)"/>'+
       '<polyline points="'+pts+'" fill="none" stroke="#e8c766" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>'+lb;
-    var mxX=x(mx.t),cuX=x(cur.t);
+    var mxX=x(mx.t),cuX=x(cur.t);XRG={A:A,SP:SP,R:R,lo:lo,hi:hi};
+    html+='<span class="xnow" style="left:'+pc(cuX,W)+'"></span>';
     if(mx!==cur&&Math.abs(mxX-cuX)>W*0.12)html+='<span class="xp" style="left:'+pc(mxX,W)+';top:'+pc(y(mx.f),H)+'"></span><span class="xv" style="left:'+pc(clamp(mxX,W*0.1,W*0.8),W)+';top:'+pc(y(mx.f),H)+';color:'+xrCol(mx.f)+'">'+xrCls2(mx.f)+'</span>';
     html+='<span class="xp now" style="left:'+pc(cuX,W)+';top:'+pc(y(cur.f),H)+';background:'+xrCol(cur.f)+'"></span><span class="xv cur" style="top:'+pc(y(cur.f),H)+';color:'+xrCol(cur.f)+'">'+xrCls2(cur.f)+'</span>';
     $("xr-chart").innerHTML=html;
@@ -1789,6 +1798,47 @@ function initLoc(){
   setTZ();locTexts();
 }
 
+/* ---------- lettura dei grafici al passaggio (mouse / dito) ---------- */
+var SUNG=null,MOONG=null,MCALG=null,KPG=null,XRG=null,GSR=180/Math.PI;
+var fmtGD=new Intl.DateTimeFormat("it-IT",{weekday:"short",day:"numeric",month:"short"});
+function sgn(v){return (v>=0?"+":"−")+Math.abs(Math.round(v))+"°";}
+var GSF={
+  "sun-tl":function(f){if(!SUNG||!window.SunCalc)return null;var t=new Date(SUNG.A+f*86400000),a=SunCalc.getPosition(t,LAT,LON).altitude*GSR;
+    return {x:f,y:(SUNG.top-a)/(SUNG.top-SUNG.bot),t:T(t)+" · "+sgn(a)+" · "+SUNC[sunCls(a)][1]};},
+  "moon-alt":function(f){if(!MOONG||!window.SunCalc)return null;var t=new Date(MOONG.A+f*86400000),a=SunCalc.getMoonPosition(t,LAT,LON).altitude*GSR;
+    return {x:f,y:(MOONG.top-Math.max(a,MOONG.bot))/(MOONG.top-MOONG.bot),t:T(t)+" · "+sgn(a)+(a<0?" · sotto l'orizzonte":"")};},
+  "moon-cal":function(f,ch){if(!MCALG)return null;var i=Math.min(MCALG.length-1,Math.floor(f*MCALG.length)),o=MCALG[i],b=ch.children[i];
+    return {x:(i+0.5)/MCALG.length,el:b,t:fmtGD.format(o.t)+" · "+Math.round(o.f*100)+"% · "+phaseName(SunCalc.getMoonIllumination(o.t).phase)};},
+  "kp-chart":function(f){if(!KPG)return null;var t=KPG.A+f*KPG.W,r=null;KPG.rows.forEach(function(q){if(t>=+q.t&&t<+q.t+KPG.S)r=q;});if(!r)return null;
+    return {x:f,y:1-Math.max(r.kp/9,0.02),t:fmtGD.format(r.t)+" "+T(r.t)+"–"+T(new Date(+r.t+KPG.S))+" · Kp "+r.kp.toFixed(1)+(r.obs==="predicted"?" (prev.)":"")};},
+  "xr-chart":function(f){if(!XRG)return null;var t=XRG.A+f*XRG.SP,r=XRG.R[0];XRG.R.forEach(function(q){if(Math.abs(q.t-t)<Math.abs(r.t-t))r=q;});
+    return {x:(r.t-XRG.A)/XRG.SP,y:(XRG.hi-Math.log10(r.f))/(XRG.hi-XRG.lo),t:T(new Date(r.t))+" · "+xrCls2(r.f)};}
+};
+function gsAt(id,ch,cx){
+  var r=ch.getBoundingClientRect();if(!r.width)return;var o=GSF[id](clamp((cx-r.left)/r.width,0,1),ch);if(!o)return;
+  var ln=ch.querySelector(":scope>.gscr"),tt=ch.querySelector(":scope>.gstt");
+  if(!ln){ln=document.createElement("span");ln.className="gscr";ln.setAttribute("aria-hidden","true");ln.innerHTML="<i></i>";ch.appendChild(ln);tt=document.createElement("span");tt.className="gstt";tt.setAttribute("aria-hidden","true");ch.appendChild(tt);}
+  ln.style.left=(o.x*100).toFixed(2)+"%";
+  var y=o.y;if(o.el){var br=o.el.getBoundingClientRect();y=(br.top-r.top)/r.height;}
+  ln.firstChild.style.display=y==null?"none":"";if(y!=null)ln.firstChild.style.top=(clamp(y,0,1)*100).toFixed(1)+"%";
+  tt.textContent=o.t;var w=tt.offsetWidth,px=o.x*r.width;tt.style.left=(w+4>=r.width?r.width/2:clamp(px,w/2+2,r.width-w/2-2)).toFixed(1)+"px";
+  ch.classList.add("gs-on");
+}
+function gsEnd(ch){if(!ch)return;ch.classList.remove("gs-on");Array.prototype.forEach.call(ch.querySelectorAll(":scope>.gscr,:scope>.gstt"),function(n){n.remove();});}
+function gsBind(id,sel){
+  var host=$(id);if(!host)return;var sx=0,mv=false,tch=false,tm=0;
+  var chart=function(){return sel?host.querySelector(sel):host;};
+  var inC=function(e){var c=chart();return c&&c.contains(e.target)?c:null;};
+  host.addEventListener("pointerdown",function(e){var c=inC(e);if(!c)return;sx=e.clientX;mv=false;tch=e.pointerType!=="mouse";clearTimeout(tm);gsAt(id,c,e.clientX);});
+  host.addEventListener("pointermove",function(e){var c=inC(e);if(!c){if(e.pointerType==="mouse")gsEnd(chart());return;}if(Math.abs(e.clientX-sx)>6)mv=true;clearTimeout(tm);gsAt(id,c,e.clientX);});
+  host.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse")gsEnd(chart());});
+  var later=function(e){if(e.pointerType!=="mouse"){clearTimeout(tm);tm=setTimeout(function(){gsEnd(chart());},1800);}};
+  host.addEventListener("pointerup",later);host.addEventListener("pointercancel",function(){clearTimeout(tm);tm=setTimeout(function(){gsEnd(chart());},1800);});
+  /* sul grafico: un tocco o un trascinamento leggono il valore e non aprono il link del tile */
+  host.addEventListener("click",function(e){if(inC(e)&&(tch||mv)){e.preventDefault();e.stopPropagation();}tch=false;},true);
+}
+gsBind("sun-tl",".sch");gsBind("moon-alt",".sch");gsBind("moon-cal",null);gsBind("kp-chart",null);gsBind("xr-chart",null);
+
 /* ---------- boot ---------- */
 function refreshAll(){loadNews();loadWeather();load7Timer();loadKp();loadSolar();renderSunMoon();computeDSO();}
 $("btn-refresh").addEventListener("click",refreshAll);
@@ -1813,8 +1863,6 @@ function tileLink(id,fn){$(id).addEventListener("click",function(e){if(e.target.
 tileLink("sun-panel",atURL);tileLink("moon-panel",function(){return "https://moonphase.com/";});
 $("nights").addEventListener("click",function(e){var b=e.target.closest("button[data-night]");if(!b)return;var k=+b.getAttribute("data-night"),base=nightWindow(new Date());if(!base)return;
   if(k===0){select(null);return;}select(new Date(base.ref.getTime()+k*86400000));});
-$("kp-fc").addEventListener("click",function(e){var b=e.target.closest("button[data-kd]");if(!b)return;var k=+b.getAttribute("data-kd");
-  if(k===0){select(null);return;}var d=new Date();d.setHours(12,0,0,0);select(new Date(d.getTime()+k*86400000));});
 initLoc();buildFilters();initRows();initTiles();tickClock();setInterval(tickClock,1000);
 refreshAll();
 autoLocate();
