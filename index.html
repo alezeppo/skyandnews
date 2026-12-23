@@ -38,13 +38,14 @@ header.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:1
 @keyframes pulse{50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){.dot{animation:none}}
 main{display:grid;grid-template-columns:minmax(330px,400px) 1fr;gap:18px;padding:18px 22px 40px;max-width:1900px;margin:0 auto}
-@media (max-width:1100px){main{grid-template-columns:1fr}}
+@media (max-width:900px){main{grid-template-columns:1fr}}
+@media (min-width:901px) and (max-width:1100px){main{grid-template-columns:minmax(320px,360px) 1fr;gap:14px;padding:14px 14px 40px}}
 .side{display:flex;flex-direction:column;gap:14px;min-width:0}
 .content{display:flex;flex-direction:column;gap:18px;min-width:0}
 .panel{background:linear-gradient(180deg,var(--panel),#0e131a);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
 .dsh{display:none}
 /* PC: in entrambe le colonne i tile si impilano come su telefono */
-@media (min-width:1101px) and (prefers-reduced-motion:no-preference){
+@media (min-width:761px) and (prefers-reduced-motion:no-preference){
   .side>section.panel,.content>section.panel{position:sticky;top:var(--dt,70px);transform-origin:50% 0}
   .side>section.panel .dsh,.content>section.panel .dsh{display:block;position:absolute;inset:0;border-radius:inherit;background:var(--bg);opacity:0;pointer-events:none;z-index:4}
 }
@@ -101,9 +102,11 @@ main{display:grid;grid-template-columns:minmax(330px,400px) 1fr;gap:18px;padding
 .moon .mh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .moon .mh b{font-family:var(--mono);font-size:22px;font-weight:400;color:#dfe5ee}
 .moon .mh span{font-size:11px;color:var(--dim)}
-.mkv{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin-top:4px;font-size:11.5px;color:var(--muted)}
-.mkv div{display:flex;justify-content:space-between;gap:6px;border-bottom:1px dashed var(--line);padding:3px 0}
-.mkv b{font-family:var(--mono);font-weight:500;color:var(--text);white-space:nowrap}
+.moon>div{container-type:inline-size}
+.mkv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px;margin-top:4px;font-size:11.5px;color:var(--muted)}
+.mkv div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 6px;min-width:0;border-bottom:1px dashed var(--line);padding:3px 0}
+.mkv b{font-family:var(--mono);font-weight:500;color:var(--text);white-space:nowrap;margin-inline-start:auto}
+@container (max-width:360px){.mkv{grid-template-columns:minmax(0,1fr)}}
 .mlab{display:flex;justify-content:space-between;gap:8px;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:10px 0 4px}
 .mlab b{font-family:var(--mono);font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted)}
 .mch{background:#111c35}
@@ -225,7 +228,7 @@ a.dso .go{font-family:var(--mono);font-size:10.5px;color:var(--accent);margin-to
 .dso-head+*{margin-top:12px}
 /* PC: il deep sky (ultimo tile) scorre con la pagina; resta ferma solo l'intestazione con i filtri.
    L'altezza minima a tutto schermo evita salti quando un filtro accorcia la lista. */
-@media (min-width:1101px){
+@media (min-width:761px){
   #dso-panel{position:relative!important;top:auto!important;transform:none!important;min-height:calc(100vh - var(--hh,60px) + 24px)}
 }
 .dso-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
@@ -366,10 +369,7 @@ dialog#loc-dlg::backdrop{background:rgba(4,6,10,.7);backdrop-filter:blur(2px)}
 @media (max-width:760px){.sst{grid-template-columns:1fr 1fr;gap:0 10px;font-size:11px}.sst span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sch{height:66px}.sev b{font-size:13px}.sol-stats b{font-size:18px}}
 .kp-lg{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:10px;color:var(--dim);margin-top:8px}
 .kp-lg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-inline-end:4px;vertical-align:-1px}
-/* tablet */
-@media (min-width:761px) and (max-width:1100px){
-  .side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
-}
+/* 901–1100 px: due colonne come su PC; 761–900 px: una colonna. In entrambi i casi i tile si impilano scorrendo */
 /* phone */
 @media (max-width:760px){
   html,body{font-size:14.5px}
@@ -582,7 +582,7 @@ dialog#loc-dlg::backdrop{background:rgba(4,6,10,.7);backdrop-filter:blur(2px)}
     <p class="dlg-note" id="loc-msg">Di base uso la tua posizione attuale. Puoi cercare un’altra località: meteo, cielo, effemeridi, deep sky e notizie locali si aggiornano di conseguenza.</p>
   </form>
 </dialog>
-<!-- Versione 23/12 · 16:25 -->
+<!-- Versione 23/12 · 16:45 -->
 
 <script src="https://cdn.jsdelivr.net/npm/suncalc@1.9.0/suncalc.js"></script>
 <script>
@@ -1643,7 +1643,7 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden&&Dat
 /* ---------- tiles collassabili su smartphone ---------- */
 var MQ=window.matchMedia("(max-width:760px)");
 /* effetto di scorrimento su PC */
-var DSK=window.matchMedia("(min-width:1101px) and (prefers-reduced-motion:no-preference)"),dskRAF=0;
+var DSK=window.matchMedia("(min-width:761px) and (prefers-reduced-motion:no-preference)"),dskRAF=0;
 function dskGroups(){return [".side>section.panel",".content>section.panel"].map(function(q){return Array.prototype.slice.call(document.querySelectorAll(q));});}
 function dskFrame(){
   dskRAF=0;var G=dskGroups();
