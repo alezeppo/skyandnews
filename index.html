@@ -361,7 +361,14 @@ dialog#loc-dlg::backdrop{background:rgba(4,6,10,.7);backdrop-filter:blur(2px)}
   .clock .c-utc{display:none}
   .lg{display:none}
   .btn{padding:7px 11px;font-size:14px}
-  .live{order:5;flex-basis:100%}
+  header.top{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center}
+  header.top .brand{grid-column:1/-1;grid-row:1}
+  header.top .clock{grid-column:1;grid-row:2;min-width:0}
+  header.top .spacer{display:none}
+  #btn-refresh{grid-column:2;grid-row:2}
+  #btn-red{grid-column:3;grid-row:2}
+  #btn-refresh,#btn-red{min-width:38px;height:34px;padding:0 10px}
+  .live{grid-column:1/-1;grid-row:3}
   main{padding:10px 10px 30px;gap:10px}
   .side,.content{gap:10px}
   .side,.content{display:contents} /* tutte le tile nello stesso contenitore: scorrono e si coprono in sequenza */
@@ -554,7 +561,7 @@ dialog#loc-dlg::backdrop{background:rgba(4,6,10,.7);backdrop-filter:blur(2px)}
     <p class="dlg-note" id="loc-msg">Di base uso la tua posizione attuale. Puoi cercare un’altra località: meteo, cielo, effemeridi, deep sky e notizie locali si aggiornano di conseguenza.</p>
   </form>
 </dialog>
-<!-- Versione 23/12 · 15:30 -->
+<!-- Versione 23/12 · 15:35 -->
 
 <script src="https://cdn.jsdelivr.net/npm/suncalc@1.9.0/suncalc.js"></script>
 <script>
