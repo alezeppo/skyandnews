@@ -194,6 +194,11 @@ a.dso .go{font-family:var(--mono);font-size:10.5px;color:var(--accent);margin-to
 .filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .dso-head{position:sticky;top:var(--hh,0px);z-index:6;margin:-14px -16px 0;padding:14px 16px 2px;background:var(--panel);border-radius:10px 10px 0 0;border-bottom:1px solid var(--line)}
 .dso-head+*{margin-top:12px}
+/* PC: il deep sky (ultimo tile) scorre con la pagina; resta ferma solo l'intestazione con i filtri.
+   L'altezza minima a tutto schermo evita salti quando un filtro accorcia la lista. */
+@media (min-width:1101px){
+  #dso-panel{position:relative!important;top:auto!important;transform:none!important;min-height:calc(100vh - var(--hh,60px) - 28px)}
+}
 .dso-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
 .dso{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:10px 12px}
 .dso .n{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
@@ -538,7 +543,7 @@ dialog#loc-dlg::backdrop{background:rgba(4,6,10,.7);backdrop-filter:blur(2px)}
   </form>
 </dialog>
 <footer>
-  <span style="opacity:.6">Versione 23/12 · 12:10</span> ·
+  <span style="opacity:.6">Versione 23/12 · 13:05</span> ·
   Fonti: notizie da VareseNews, ANSA, Il Post, TGCom24, Wired Italia, HDblog, Tom's Hardware, AI News, MEDIA INAF, Sky &amp; Telescope, Universe Today, PetaPixel, DPReview (feed RSS) · attività solare da <a href="https://www.spaceweatherlive.com/en/solar-activity.html" target="_blank" rel="noopener">SpaceWeatherLive</a> · meteo <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · seeing/trasparenza <a href="https://www.7timer.info/" target="_blank" rel="noopener">7Timer</a> · Kp <a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener">NOAA SWPC</a> · effemeridi calcolate localmente (SunCalc). Clicca sul titolo in alto per cambiare località. Aggiornamento automatico di notizie, attività solare e meteo ogni ora (pulsante "Aggiorna ora" per farlo subito).
 </footer>
 
@@ -1364,6 +1369,13 @@ function buildFilters(){
     var b=e.target.closest("button");if(!b)return;dsoFilter=b.getAttribute("data-f");
     Array.prototype.forEach.call(this.querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",String(x===b));});
     renderDSO();
+    /* riporta la lista all'inizio, appena sotto l'intestazione con i filtri */
+    /* se l'intestazione è agganciata, riporta la pagina esattamente al punto in cui il tile inizia: i filtri restano fermi al pixel */
+    var pn=$("dso-panel");
+    if(pn){var hh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hh"))||0;
+      var off=pn.getBoundingClientRect().top+(parseFloat(getComputedStyle(pn).borderTopWidth)||0)-hh;
+      if(off<0){var rm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+        window.scrollTo({top:Math.max(0,Math.round((window.pageYOffset||0)+off)),behavior:rm?"auto":"smooth"});}}
   });
 }
 
