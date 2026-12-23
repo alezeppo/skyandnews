@@ -582,14 +582,21 @@ dialog#loc-dlg::backdrop{background:rgba(4,6,10,.7);backdrop-filter:blur(2px)}
     <p class="dlg-note" id="loc-msg">Di base uso la tua posizione attuale. Puoi cercare un’altra località: meteo, cielo, effemeridi, deep sky e notizie locali si aggiornano di conseguenza.</p>
   </form>
 </dialog>
-<!-- Versione 23/12 · 16:45 -->
+<!-- Versione 23/12 · 17:45 -->
 
 <script src="https://cdn.jsdelivr.net/npm/suncalc@1.9.0/suncalc.js"></script>
 <script>
 (function(){
 "use strict";
 var LOC={name:"Posizione…",lat:41.9,lon:12.5,tz:"Europe/Rome",elev:null,sub:"",tmp:true}; /* segnaposto finché non arriva la posizione attuale */
-try{var _sv=JSON.parse(localStorage.getItem("vsn-loc")||"null");if(_sv&&isFinite(_sv.lat)&&isFinite(_sv.lon)&&_sv.name)LOC=_sv;}catch(e){}
+/* località forzata dall'indirizzo: ?loc=City  oppure  ?lat=00.00&lon=00.00(&name=City) */
+var QP=null;try{QP=new URLSearchParams(location.search);}catch(e){}
+function qp(k){var v=QP&&QP.get(k);return v?v.trim():"";}
+var FQ=qp("loc")||qp("location")||qp("luogo")||qp("citta")||qp("città"),FLA=parseFloat((qp("lat")||"").replace(",",".")),FLO=parseFloat((qp("lon")||qp("lng")||"").replace(",",".")),FNM=qp("name")||qp("nome");
+var FLL=isFinite(FLA)&&isFinite(FLO)&&Math.abs(FLA)<=90&&Math.abs(FLO)<=180;
+var FORCED=!!(FQ||FLL);
+if(FORCED){LOC.name=FNM||FQ||"Posizione…";if(FLL){LOC.lat=+FLA.toFixed(4);LOC.lon=+FLO.toFixed(4);}}
+else{try{var _sv=JSON.parse(localStorage.getItem("vsn-loc")||"null");if(_sv&&isFinite(_sv.lat)&&isFinite(_sv.lon)&&_sv.name)LOC=_sv;}catch(e){}}
 var LAT=LOC.lat, LON=LOC.lon, TZ=LOC.tz||"Europe/Rome";
 try{new Intl.DateTimeFormat("it-IT",{timeZone:TZ});}catch(e){TZ="Europe/Rome";}
 var $=function(id){return document.getElementById(id);};
@@ -1860,7 +1867,30 @@ function gpsLoc(){
   });
 }
 /* all'avvio: posizione attuale (GPS), altrimenti posizione stimata dalla rete, altrimenti chiede di cercarla */
+function forcedLoc(){
+  if(FLL){
+    var la=+FLA.toFixed(4),lo=+FLO.toFixed(4),tz="Europe/Rome";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||tz;}catch(e){}
+    return Promise.all([
+      getJSON("https://api.open-meteo.com/v1/forecast?latitude="+la+"&longitude="+lo+"&timezone=auto&forecast_days=1",10000).catch(function(){return null;}),
+      revGeo(la,lo,{name:"Posizione",lat:la,lon:lo,tz:tz,elev:null,sub:""})
+    ]).then(function(r){var l=r[1];if(r[0]&&r[0].timezone)l.tz=r[0].timezone;if(FNM)l.name=FNM;return l;});
+  }
+  var q=FQ,cc="",m=q.match(/^(.*?)[,\s]+([A-Za-z]{2})$/);
+  if(m&&m[1].length>1){q=m[1].trim();cc=m[2].toUpperCase();}
+  return getJSON("https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(q)+"&count=10&language=it&format=json",10000).then(function(j){
+    var r=(j.results||[]).filter(function(x){return !cc||x.country_code===cc;});
+    if(!r.length)throw {nf:true};
+    var l=locItem(r[0]);if(FNM)l.name=FNM;return l;
+  });
+}
 function autoLocate(){
+  if(FORCED){
+    forcedLoc().then(function(l){applyLoc(l,false);}).catch(function(e){
+      $("loc-q").value=FQ;$("loc-msg").textContent=(e&&e.nf?"Località «"+FQ+"» indicata nell’indirizzo non trovata":"Non riesco a cercare la località indicata nell’indirizzo")+": scegline una qui sotto o usa la posizione attuale.";
+      var d=$("loc-dlg");if(d.showModal&&!d.open)d.showModal();if(FQ)searchLoc(FQ);
+    });
+    return;
+  }
   gpsLoc().then(setLocIfMoved).catch(function(){
     if(!LOC.tmp)return;
     return locByIP().then(setLocIfMoved).catch(function(){
