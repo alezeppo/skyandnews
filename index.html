@@ -356,7 +356,9 @@ dialog#loc-dlg::backdrop{background:rgba(4,6,10,.7);backdrop-filter:blur(2px)}
   main{padding-bottom:22vh}
   .panel.split,.panel.split .rows{display:contents}
   .panel.split>h2{display:none}
-  .dso-head{margin:-4px -12px 0;padding:4px 12px 2px;border-radius:14px 14px 0 0}
+  .dso-head{margin:-4px -12px 0;padding:4px 12px 2px;border-radius:14px 14px 0 0;top:0}
+  /* ultima tile: scorre normalmente così l'intestazione con i filtri resta agganciata in alto */
+  #dso-panel{position:relative;top:auto;will-change:auto;transform:none!important}
   .nrow{position:sticky;top:var(--st,8px);background:linear-gradient(180deg,var(--panel),#0e131a);border:1px solid var(--line);border-radius:14px;padding:6px 12px 12px;transform-origin:50% 0;box-shadow:none}
   .nrow .row-h{min-height:40px;margin-bottom:8px;position:relative}
   .nrow .row-h::after{content:"";position:absolute;inset-inline-start:0;bottom:0;height:1px;width:100%;background:linear-gradient(90deg,var(--c,var(--accent)),transparent);opacity:.55;transform-origin:0 50%;transform:scaleX(var(--ln,1))}
@@ -513,7 +515,7 @@ dialog#loc-dlg::backdrop{background:rgba(4,6,10,.7);backdrop-filter:blur(2px)}
       <div class="rows two"><div class="nrow" id="row-tech" style="--c:#e0a458"><div class="row-h"><span class="tag" style="background:#e0a458"></span><h3 id="rh-tech">Tecnologia e AI</h3><div class="nav"><span class="pos" aria-live="polite"></span><button type="button" class="arrow prev" aria-label="Notizia precedente Tecnologia e AI" disabled><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><button type="button" class="arrow next" aria-label="Notizia successiva Tecnologia e AI"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m5 2 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div></div><div class="track" role="region" aria-labelledby="rh-tech" tabindex="0"><div class="state">Caricamento notizie…</div></div></div><div class="nrow" id="row-foto" style="--c:#d97ab8"><div class="row-h"><span class="tag" style="background:#d97ab8"></span><h3 id="rh-foto">Fotografia e astrofotografia</h3><div class="nav"><span class="pos" aria-live="polite"></span><button type="button" class="arrow prev" aria-label="Notizia precedente Fotografia e astrofotografia" disabled><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><button type="button" class="arrow next" aria-label="Notizia successiva Fotografia e astrofotografia"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m5 2 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div></div><div class="track" role="region" aria-labelledby="rh-foto" tabindex="0"><div class="state">Caricamento notizie…</div></div></div></div>
     </section>
 
-    <section class="panel" aria-labelledby="h-dso">
+    <section class="panel" aria-labelledby="h-dso" id="dso-panel">
       <div class="dso-head">
       <h2 id="h-dso">Deep sky <span class="meta" id="dso-meta"></span></h2>
       <div class="filters" role="group" aria-label="Filtra per tipo" id="dso-filters"></div>
@@ -536,7 +538,7 @@ dialog#loc-dlg::backdrop{background:rgba(4,6,10,.7);backdrop-filter:blur(2px)}
   </form>
 </dialog>
 <footer>
-  <span style="opacity:.6">Versione 23/12 · 12:05</span> ·
+  <span style="opacity:.6">Versione 23/12 · 12:10</span> ·
   Fonti: notizie da VareseNews, ANSA, Il Post, TGCom24, Wired Italia, HDblog, Tom's Hardware, AI News, MEDIA INAF, Sky &amp; Telescope, Universe Today, PetaPixel, DPReview (feed RSS) · attività solare da <a href="https://www.spaceweatherlive.com/en/solar-activity.html" target="_blank" rel="noopener">SpaceWeatherLive</a> · meteo <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · seeing/trasparenza <a href="https://www.7timer.info/" target="_blank" rel="noopener">7Timer</a> · Kp <a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener">NOAA SWPC</a> · effemeridi calcolate localmente (SunCalc). Clicca sul titolo in alto per cambiare località. Aggiornamento automatico di notizie, attività solare e meteo ogni ora (pulsante "Aggiorna ora" per farlo subito).
 </footer>
 
