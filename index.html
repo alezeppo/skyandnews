@@ -25,6 +25,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .skip:focus{inset-inline-start:12px;top:12px;background:var(--panel);padding:6px 10px;border:1px solid var(--accent);z-index:10}
 header.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:10px 22px;background:rgba(10,13,18,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px}
+.blogo{width:34px;height:34px;border-radius:6px;object-fit:cover;flex:none;align-self:center;box-sizing:border-box;border:1.5px solid #fff;box-shadow:0 0 6px rgba(255,255,255,.15)}
 .brand h1{font-size:15px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin:0}
 .brand small{color:var(--dim);font-family:var(--mono);font-size:11px;letter-spacing:.06em}
 .clock{font-family:var(--mono);font-size:13px;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap}
@@ -327,6 +328,8 @@ dialog#loc-dlg::backdrop{background:rgba(4,6,10,.7);backdrop-filter:blur(2px)}
 .sch .sdot.dn{background:#0d1424;border:1.5px solid #9fb0c8;box-shadow:none}
 .sch .nowt{position:absolute;top:5px;transform:translateX(-50%);font-family:var(--mono);font-size:10px;color:var(--accent);background:rgba(9,14,26,.8);padding:1px 6px;border-radius:4px;white-space:nowrap}
 .sax{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;color:var(--dim);margin:2px 2px 4px}
+.sax.dyn{display:block;position:relative;height:13px}
+.sax.dyn span{position:absolute;top:0;transform:translateX(-50%)}
 .slg{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:9.5px;color:var(--dim);margin-bottom:7px}
 .slg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-inline-end:4px;vertical-align:-1px;border:1px solid var(--line)}
 .sev{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
@@ -441,7 +444,7 @@ dialog#loc-dlg::backdrop{background:rgba(4,6,10,.7);backdrop-filter:blur(2px)}
 <a class="skip" href="#news">Vai alle notizie</a>
 <header class="top">
   <div class="brand">
-    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.5" fill="none" stroke="#5fd4c8" stroke-width="1.2"/><circle cx="13" cy="13" r="4" fill="#5fd4c8"/><ellipse cx="13" cy="13" rx="11.5" ry="4" fill="none" stroke="#7aa7ff" stroke-width=".8" transform="rotate(-25 13 13)"/></svg>
+    <img class="blogo" src="data:image/jpeg;base64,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" width="34" height="34" alt="">
     <div><h1><button type="button" class="locbtn" id="btn-loc" aria-haspopup="dialog" title="Cambia località"><span id="loc-name">Posizione…</span> Sky &amp; News <svg width="10" height="10" viewBox="0 0 14 14" aria-hidden="true"><path d="m3 5 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></h1><small id="loc-coords">–</small></div>
   </div>
   <div class="clock" aria-live="off">
@@ -582,7 +585,7 @@ dialog#loc-dlg::backdrop{background:rgba(4,6,10,.7);backdrop-filter:blur(2px)}
     <p class="dlg-note" id="loc-msg">Di base uso la tua posizione attuale. Puoi cercare un’altra località: meteo, cielo, effemeridi, deep sky e notizie locali si aggiornano di conseguenza.</p>
   </form>
 </dialog>
-<!-- Versione 23/12 · 17:45 -->
+<!-- Versione 25/12 · 09:45 -->
 
 <script src="https://cdn.jsdelivr.net/npm/suncalc@1.9.0/suncalc.js"></script>
 <script>
@@ -715,8 +718,12 @@ var SI={
 function sIco(k){return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+SI[k]+'</svg>';}
 var SUNC=[["#2c4a72","Giorno"],["#21385e","Civile"],["#192a4a","Nautico"],["#111c35","Astronomico"],["#070b16","Notte"]];
 function sunCls(a){return a>-0.833?0:a>-6?1:a>-12?2:a>-18?3:4;}
+/* finestra di 24 h centrata sull'ora attuale (nel giorno scelto) */
+function winA(noon){var n=new Date(),a=new Date(noon);a.setHours(n.getHours(),n.getMinutes(),n.getSeconds(),0);return +a-43200000;}
+function winTimes(A,SPAN,f){var out=[],b=new Date(A);b.setHours(12,0,0,0);for(var k=-1;k<=2;k++){var d=new Date(+b+k*86400000),t=SunCalc.getTimes(d,LAT,LON),t2=SunCalc.getTimes(new Date(+d+86400000),LAT,LON);f(t,t2,out);}return out;}
+function winAxis(A,SPAN){var h=Math.ceil(A/3600000)*3600000,o="";for(;h<=A+SPAN;h+=3600000){var hh=fmtT.format(new Date(h)).slice(0,2);if(+hh%6)continue;var p=(h-A)/SPAN*100;if(p<4||p>96)continue;o+='<span style="left:'+p.toFixed(2)+'%">'+hh+'</span>';}return '<div class="sax dyn">'+o+'</div>';}
 function sunHTML(s,tm,nw,noon,len){
-  var a0=new Date(noon);a0.setHours(12,0,0,0);var A=+a0,SPAN=86400000,N=144,P=[],i;
+  var SPAN=86400000,A=winA(noon),N=144,P=[],i;
   for(i=0;i<=N;i++)P.push(SunCalc.getPosition(new Date(A+i*SPAN/N),LAT,LON).altitude*180/Math.PI);
   var mx=Math.max.apply(null,P),mn=Math.min.apply(null,P),top=Math.max(mx,8)+7,bot=Math.min(mn,-24)-4,W=240,H=100;
   SUNG={A:A,top:top,bot:bot};
@@ -733,18 +740,18 @@ function sunHTML(s,tm,nw,noon,len){
     bands+
     '<line x1="0" x2="'+W+'" y1="'+h0.toFixed(2)+'" y2="'+h0.toFixed(2)+'" stroke="rgba(232,199,102,.45)" stroke-width="1" vector-effect="non-scaling-stroke"/>'+
     '<line x1="0" x2="'+W+'" y1="'+h18.toFixed(2)+'" y2="'+h18.toFixed(2)+'" stroke="rgba(95,212,200,.4)" stroke-width="1" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>'+
-    mk(s.sunset,"rgba(232,199,102,.5)")+mk(tm.sunrise,"rgba(232,199,102,.5)")+mk(s.night,"rgba(95,212,200,.55)")+mk(tm.nightEnd,"rgba(95,212,200,.55)")+
+    winTimes(A,SPAN,function(t,t2,o){o.push(mk(t.sunset,"rgba(232,199,102,.5)"),mk(t.sunrise,"rgba(232,199,102,.5)"),mk(t.night,"rgba(95,212,200,.55)"),mk(t.nightEnd,"rgba(95,212,200,.55)"));}).join("")+
     '<polygon points="0,'+h0.toFixed(2)+' '+pts+' '+W+','+h0.toFixed(2)+'" fill="url(#sgf)" clip-path="url(#scu)"/>'+
     '<polyline points="'+pts+'" fill="none" stroke="#e8c766" stroke-width="2.2" stroke-linejoin="round" clip-path="url(#scu)" vector-effect="non-scaling-stroke"/>'+
     '<polyline points="'+pts+'" fill="none" stroke="#8193ad" stroke-width="1.4" stroke-dasharray="4 3" clip-path="url(#scd)" vector-effect="non-scaling-stroke"/></svg>';
-  var now=new Date(),fr=(((now.getHours()*60+now.getMinutes())/60-12+24)%24)/24;
+  var fr=0.5,now=new Date(A+SPAN/2);
   var an=SunCalc.getPosition(new Date(A+fr*SPAN),LAT,LON).altitude*180/Math.PI,lp=(fr*100).toFixed(2);
   var pc=function(v){return (v/H*100).toFixed(2)+"%";};
   var chart='<div class="sch">'+svg+
     '<span class="yl" style="top:'+pc(h0)+'">0°</span><span class="yl" style="top:'+pc(h18)+'">−18°</span>'+
     '<span class="nowl" style="left:'+lp+'%"></span><span class="sdot'+(an<-0.833?" dn":"")+'" style="left:'+lp+'%;top:'+pc(y(an))+'"></span>'+
     '<span class="nowt" style="left:'+clamp(fr*100,12,88).toFixed(1)+'%">'+T(now)+' · '+(an>=0?"+":"")+Math.round(an)+'°</span></div>'+
-    '<div class="sax"><span>12</span><span>18</span><span>00</span><span>06</span><span>12</span></div>'+
+    winAxis(A,SPAN)+
     '<div class="slg">'+SUNC.map(function(c){return '<span><i style="background:'+c[0]+'"></i>'+c[1]+'</span>';}).join("")+'</div>';
   var ev=[["g","set",T(s.sunset),"Tramonto"],["n","astro",T(s.night),"Inizio buio"],["n","dawn",T(tm.nightEnd),"Fine buio"],["g","rise",T(tm.sunrise),"Alba"]];
   var sev='<div class="sev">'+ev.map(function(e){return '<div class="'+e[0]+'">'+sIco(e[1])+'<b>'+e[2]+'</b><span>'+e[3]+'</span></div>';}).join("")+'</div>';
@@ -756,14 +763,14 @@ function sunHTML(s,tm,nw,noon,len){
   return chart+sev+sst;
 }
 function moonAltHTML(noon,nw){
-  var a0=new Date(noon);a0.setHours(12,0,0,0);var A=+a0,SPAN=86400000,N=144,P=[],i,R=180/Math.PI;
+  var SPAN=86400000,A=winA(noon),N=144,P=[],i,R=180/Math.PI;
   for(i=0;i<=N;i++)P.push(SunCalc.getMoonPosition(new Date(A+i*SPAN/N),LAT,LON).altitude*R);
   var mx=Math.max.apply(null,P),im=P.indexOf(mx),top=Math.max(mx,25)+6,bot=-22,W=240,H=100;
   MOONG={A:A,top:top,bot:bot};
   var y=function(v){return (top-Math.max(v,bot))/(top-bot)*H;},x=function(k){return k/N*W;},xt=function(d){return (d-A)/SPAN*W;};
   var pts=P.map(function(v,k){return x(k).toFixed(2)+","+y(v).toFixed(2);}).join(" ");
   var h0=y(0),h20=y(20),ill=SunCalc.getMoonIllumination(new Date(A+im*SPAN/N)).fraction;
-  var band=nw?'<rect x="'+Math.max(0,xt(nw.start)).toFixed(2)+'" y="0" width="'+Math.max(0,Math.min(W,xt(nw.end))-Math.max(0,xt(nw.start))).toFixed(2)+'" height="'+H+'" fill="#070b16"/>':"";
+  var band=winTimes(A,SPAN,function(t,t2,o){var a=+t.night,b=+t2.nightEnd;if(!isFinite(a)||!isFinite(b)||b<=A||a>=A+SPAN)return;var x0=Math.max(0,xt(a)),x1=Math.min(W,xt(b));if(x1>x0)o.push('<rect x="'+x0.toFixed(2)+'" y="0" width="'+(x1-x0).toFixed(2)+'" height="'+H+'" fill="#070b16"/>');}).join("");
   var svg='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true"><defs>'+
     '<clipPath id="mcu"><rect x="0" y="0" width="'+W+'" height="'+h0.toFixed(2)+'"/></clipPath>'+
     '<clipPath id="mcd"><rect x="0" y="'+h0.toFixed(2)+'" width="'+W+'" height="'+(H-h0).toFixed(2)+'"/></clipPath>'+
@@ -773,15 +780,15 @@ function moonAltHTML(noon,nw){
     '<polygon points="0,'+h0.toFixed(2)+' '+pts+' '+W+','+h0.toFixed(2)+'" fill="url(#mgf)" clip-path="url(#mcu)"/>'+
     '<polyline points="'+pts+'" fill="none" stroke="#dfe5ee" stroke-width="2" stroke-linejoin="round" clip-path="url(#mcu)" vector-effect="non-scaling-stroke"/>'+
     '<polyline points="'+pts+'" fill="none" stroke="#5c6b80" stroke-width="1.3" stroke-dasharray="4 3" clip-path="url(#mcd)" vector-effect="non-scaling-stroke"/></svg>';
-  var now=new Date(),fr=(((now.getHours()*60+now.getMinutes())/60-12+24)%24)/24;
+  var fr=0.5,now=new Date(A+SPAN/2);
   var an=SunCalc.getMoonPosition(new Date(A+fr*SPAN),LAT,LON).altitude*R,lp=(fr*100).toFixed(2);
   var pc=function(v){return (v/H*100).toFixed(2)+"%";};
   var tmx=new Date(A+im*SPAN/N);
-  return '<div class="mlab"><span>Altezza Luna · 12 → 12</span><b>'+(mx>0?"max "+Math.round(mx)+"° alle "+T(tmx):"sotto l'orizzonte")+'</b></div>'+
+  return '<div class="mlab"><span>Altezza Luna · ±12 h</span><b>'+(mx>0?"max "+Math.round(mx)+"° alle "+T(tmx):"sotto l'orizzonte")+'</b></div>'+
     '<div class="sch mch">'+svg+'<span class="yl" style="top:'+pc(h0)+'">0°</span><span class="yl" style="top:'+pc(h20)+'">20°</span>'+
     '<span class="nowl" style="left:'+lp+'%"></span><span class="sdot'+(an<0?" dn":"")+'" style="left:'+lp+'%;top:'+pc(y(an))+'"></span>'+
     '<span class="nowt" style="left:'+clamp(fr*100,12,88).toFixed(1)+'%">'+T(now)+' · '+(an>=0?"+":"")+Math.round(an)+'°</span></div>'+
-    '<div class="sax"><span>12</span><span>18</span><span>00</span><span>06</span><span>12</span></div>';
+    winAxis(A,SPAN);
 }
 function moonCal(ref){
   var d0=new Date(ref);d0.setHours(22,0,0,0);var bars="",ax="",dark=0,first=null,prev=null,fmtS=new Intl.DateTimeFormat("it-IT",{day:"numeric",month:"short"});
